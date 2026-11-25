@@ -731,3 +731,32 @@ body { margin: 0; background: #0b0d10; color: #e7eaee; }
 /* Mantiene la campana junto a la acción principal del encabezado. */
 .provider-header-actions { display: flex; align-items: center; gap: 14px; }
 .provider-header-actions .provider-nav-link { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+
+/* Botones de aprobación del proveedor */
+.review-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.review-actions .provider-button,
+.review-actions .review-back {
+  margin: 0;
+}
+
+/* Adaptación a dispositivos móviles */
+@media (max-width: 600px) {
+  .review-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .review-actions .provider-button,
+  .review-actions .review-back {
+    width: 100%;
+    margin: 0;
+  }
+}
