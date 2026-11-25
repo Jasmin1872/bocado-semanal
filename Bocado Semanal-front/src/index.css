@@ -1,3 +1,5 @@
+@font-face { font-family: "Comic Neue"; src: url("./assets/ComicNeue-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Comic Neue"; src: url("./assets/ComicNeue-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
 :root { font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif; }
 *{ box-sizing: border-box; }
 body { margin: 0; background: #0b0d10; color: #e7eaee; }
@@ -228,7 +230,7 @@ body { margin: 0; background: #0b0d10; color: #e7eaee; }
 
 .auth-wrap .brand h2 {
   color: #f8f8ef;
-  font-family: "Comic Sans MS", "Segoe Print", cursive;
+  font-family: "Comic Neue", cursive;
   font-size: clamp(2.4rem, 6vw, 3.5rem);
   line-height: .95;
 }
@@ -272,6 +274,18 @@ body { margin: 0; background: #0b0d10; color: #e7eaee; }
   padding: 24px;
   border-radius: 16px;
   background: #f8f8ef;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.auth-wrap .card { min-width: 0; }
+.auth-wrap .form input, .auth-wrap .form textarea { min-width: 0; max-width: 100%; }
+.auth-wrap .form .pass { grid-template-columns: minmax(0, 1fr) auto; }
+.auth-wrap .register-progress h3 { color: #f8f8ef; }
+.auth-wrap .form .muted { color: #31554b; overflow-wrap: anywhere; }
+@media (max-width: 520px) {
+  .auth-wrap .card { padding: 24px; box-shadow: 6px 6px 0 #051f20; }
+  .auth-wrap .form { padding: 18px; }
 }
 
 .auth-wrap .form label {
@@ -441,7 +455,7 @@ body { margin: 0; background: #0b0d10; color: #e7eaee; }
 .provider-welcome h1 {
   margin: 12px 0 18px;
   color: #f8f8ef;
-  font-family: "Comic Sans MS", "Segoe Print", cursive;
+  font-family: "Comic Neue", cursive;
   font-size: clamp(2.6rem, 5vw, 4.4rem);
   line-height: .95;
 }
@@ -470,7 +484,7 @@ body { margin: 0; background: #0b0d10; color: #e7eaee; }
 .provider-menu-card { align-items: center; margin-top: 34px; padding: clamp(26px, 4vw, 44px); }
 .provider-next-menu-icon { width: 180px; height: 180px; flex: 0 0 180px; object-fit: contain; }
 .provider-menu-card h2,
-.provider-details h2 { font-family: "Comic Sans MS", "Segoe Print", cursive; font-size: clamp(1.9rem, 3vw, 2.8rem); }
+.provider-details h2 { font-family: "Comic Neue", cursive; font-size: clamp(1.9rem, 3vw, 2.8rem); }
 .provider-menu-icon { background: #cfe8d2; }
 .provider-hint { color: #235347; }
 
@@ -526,7 +540,7 @@ body { margin: 0; background: #0b0d10; color: #e7eaee; }
 
 .provider-feature-card h2 {
   margin: 0 0 14px;
-  font-family: "Comic Sans MS", "Segoe Print", cursive;
+  font-family: "Comic Neue", cursive;
   font-size: clamp(2rem, 3vw, 3rem);
   line-height: .95;
 }
@@ -559,7 +573,7 @@ body { margin: 0; background: #0b0d10; color: #e7eaee; }
   border-radius: 999px;
   background: #051f20;
   color: #f8f8ef;
-  font-family: "Comic Sans MS", "Segoe Print", cursive;
+  font-family: "Comic Neue", cursive;
   font-size: 16px;
   font-weight: 700;
 }
@@ -601,7 +615,7 @@ body { margin: 0; background: #0b0d10; color: #e7eaee; }
 .provider-menu-success h2 {
   margin: 0;
   color: #051f20;
-  font-family: "Comic Sans MS", "Segoe Print", cursive;
+  font-family: "Comic Neue", cursive;
   font-size: clamp(2rem, 4vw, 3rem);
 }
 
@@ -687,6 +701,7 @@ body { margin: 0; background: #0b0d10; color: #e7eaee; }
 @media (max-width: 520px) { .auth-wrap.login-wrap .role-selection { grid-template-columns: minmax(0, 1fr); } }
 .review-wait { display: grid; grid-template-columns: minmax(110px, 220px) minmax(0, 1fr); gap: 30px; align-items: center; }
 .review-wait > img { width: 100%; height: auto; }
+.review-wait .review-back { margin: 12px 12px 0 0; }
 .review-status { margin: 20px 0; padding: 20px; border-left: 6px solid #163832; border-radius: 12px; background: #cfe8d2; overflow-wrap: anywhere; }
 .review-status p { margin-bottom: 0; }
 @media (max-width: 700px) { .review-wait { grid-template-columns: 1fr; } .review-wait > img { max-width: 120px; } }

@@ -16,7 +16,7 @@ export default defineConfig(({ command }) => ({
     registerType: "autoUpdate",
     workbox: {
       ...(command === "serve" ? { navigateFallback: "/" } : {}),
-      globPatterns: ["**/*.{js,css,html,ico,png,svg,jpg,jpeg,webp}"],
+      globPatterns: ["**/*.{js,css,html,ico,png,svg,jpg,jpeg,webp,ttf}"],
       globIgnores: ["service-worker.js", "screenshots/**"],
       runtimeCaching: [{
         urlPattern: /^https?:\/\/[^/]+\/api\/catalog\/(providers|dishes)\/[a-f0-9]{24}\/image$/,

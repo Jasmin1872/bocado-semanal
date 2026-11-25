@@ -38,6 +38,11 @@ export default function VistaPrincipal() {
   const [error, setError] = useState("");
   const [cachedAt, setCachedAt] = useState("");
   const [imageCacheMessage, setImageCacheMessage] = useState("");
+  useEffect(() => {
+    if (!imageCacheMessage || imageCacheMessage === "Guardando fotos para verlas sin conexión...") return;
+    const timer = window.setTimeout(() => setImageCacheMessage(""), 10000);
+    return () => window.clearTimeout(timer);
+  }, [imageCacheMessage]);
   const catalogVersion = useRef(0);
   const [cart, setCart] = useState<CartData | null>(readCart);
 
