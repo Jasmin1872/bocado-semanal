@@ -1,0 +1,20 @@
+node_modules/
+.env
+
+# Configuración privada y archivos generados
+.env.*
+!.env.example
+.vercel/
+.backups/
+*.log
+*.pem
+*.key
+*.p12
+*.pfx
+**/dev-dist/
+**/dist/
+**/.npm-cache/
+
+# Captura antigua del navegador con datos ajenos a la aplicación
+Bocado Semanal-front/public/screenshots/
+.npm-cache-front/

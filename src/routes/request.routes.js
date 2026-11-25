@@ -1,0 +1,12 @@
+import { Router } from "express";
+import { auth } from "../middleware/auth.js";
+import { createRequest, customerRequests, readRequestReply, hideRequestReply, deletePendingRequest, deletePendingRequestByClientId } from "../controllers/request.controller.js";
+const router = Router();
+router.use(auth);
+router.get("/", customerRequests);
+router.post("/", createRequest);
+router.delete("/client/:clientId", deletePendingRequestByClientId);
+router.delete("/:id", deletePendingRequest);
+router.put("/:id/read", readRequestReply);
+router.put("/:id/hide-reply", hideRequestReply);
+export default router;

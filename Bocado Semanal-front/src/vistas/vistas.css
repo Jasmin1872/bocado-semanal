@@ -1,0 +1,1249 @@
+#vista-bocado {
+  --verde-negro: #051F20;
+  --verde-oscuro: #0B2B26;
+  --verde-bosque: #163832;
+  --verde-principal: #235347;
+  --verde-suave: #8EB69B;
+  --blanco-calido: #f8f8ef;
+  --blanco: #ffffff;
+
+  min-height: 100vh;
+  color: var(--verde-negro);
+
+  background-color: var(--verde-principal);
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.07) 1px,
+    transparent 1px
+  );
+  background-size: 7px 7px;
+}
+
+/* Panel lateral del carrito */
+#vista-bocado .cart-drawer-layer { position: fixed; z-index: 1000; inset: 0; display: grid; grid-template-columns: 1fr min(430px, 100%); }
+#vista-bocado .cart-drawer-backdrop { border: 0; background: rgba(5, 31, 32, .62); cursor: pointer; }
+#vista-bocado .cart-drawer { display: flex; min-height: 100dvh; flex-direction: column; overflow: auto; background: var(--blanco-calido); box-shadow: -12px 0 30px rgba(5, 31, 32, .32); color: var(--verde-negro); animation: cart-drawer-in .28s ease-out; }
+#vista-bocado .cart-drawer-header { display: flex; align-items: flex-start; justify-content: space-between; padding: 28px 28px 20px; border-bottom: 1px solid rgba(5, 31, 32, .18); }
+#vista-bocado .cart-drawer-header p { margin: 0 0 4px; font-family: "Comic Sans MS", "Segoe Print", cursive; font-size: 30px; line-height: 1; }
+#vista-bocado .cart-drawer-header span, #vista-bocado .cart-drawer-provider { color: var(--verde-bosque); font-size: 14px; }
+#vista-bocado .cart-drawer-close, #vista-bocado .cart-drawer-item-title button { border: 0; background: transparent; color: var(--verde-negro); cursor: pointer; }
+#vista-bocado .cart-drawer-close { padding: 0; font-size: 34px; line-height: .8; }
+#vista-bocado .cart-drawer-provider { margin: 18px 28px 0; font-weight: 700; }
+#vista-bocado .cart-drawer-items { display: grid; gap: 18px; padding: 22px 28px; }
+#vista-bocado .cart-drawer-item { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; gap: 14px; align-items: start; }
+#vista-bocado .cart-drawer-item > img, #vista-bocado .cart-drawer-image-placeholder { width: 84px; height: 84px; border-radius: 12px; object-fit: cover; background: var(--verde-suave); }
+#vista-bocado .cart-drawer-image-placeholder { display: grid; place-items: center; font-size: 30px; }
+#vista-bocado .cart-drawer-item-title { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+#vista-bocado .cart-drawer-item h3 { margin: 0; font-size: 16px; line-height: 1.2; }
+#vista-bocado .cart-drawer-item-title button { padding: 0; font-size: 22px; line-height: .8; }
+#vista-bocado .cart-drawer-item p { margin: 6px 0 10px; color: var(--verde-bosque); font-size: 14px; }
+#vista-bocado .cart-drawer-item > strong { font-size: 14px; white-space: nowrap; }
+#vista-bocado .cart-drawer-quantity { display: inline-grid; grid-template-columns: repeat(3, 32px); border: 1px solid var(--verde-bosque); border-radius: 8px; overflow: hidden; }
+#vista-bocado .cart-drawer-quantity button, #vista-bocado .cart-drawer-quantity span { display: grid; min-height: 30px; place-items: center; border: 0; background: transparent; color: var(--verde-negro); font: inherit; }
+#vista-bocado .cart-drawer-quantity button { cursor: pointer; font-size: 19px; }
+#vista-bocado .cart-drawer-quantity span { border-right: 1px solid var(--verde-bosque); border-left: 1px solid var(--verde-bosque); font-size: 14px; }
+#vista-bocado .cart-drawer-footer { margin-top: auto; padding: 22px 28px 28px; border-top: 1px solid rgba(5, 31, 32, .18); background: var(--verde-suave); }
+#vista-bocado .cart-drawer-total { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; font-size: 20px; }
+#vista-bocado .cart-drawer-footer > p { margin: 0 0 18px; color: var(--verde-bosque); font-size: 13px; line-height: 1.45; }
+#vista-bocado .cart-drawer-footer .btn, #vista-bocado .cart-drawer-view { width: 100%; padding: 14px 18px; font-size: 16px; }
+#vista-bocado .cart-drawer-footer .btn { margin-bottom: 10px; background: var(--verde-negro); color: var(--blanco-calido); }
+#vista-bocado .cart-drawer-view { border: 1px solid var(--verde-negro); border-radius: 999px; background: transparent; color: var(--verde-negro); cursor: pointer; font: inherit; font-weight: 700; }
+@keyframes cart-drawer-in { from { transform: translateX(100%); } to { transform: translateX(0); } }
+
+@media (max-width: 640px) {
+  #vista-bocado .cart-drawer-layer { grid-template-columns: 0 1fr; }
+  #vista-bocado .cart-drawer-backdrop { display: none; }
+  #vista-bocado .cart-drawer-header { padding: 22px 20px 16px; }
+  #vista-bocado .cart-drawer-provider, #vista-bocado .cart-drawer-items { margin-right: 20px; margin-left: 20px; }
+  #vista-bocado .cart-drawer-items { padding-right: 0; padding-left: 0; }
+  #vista-bocado .cart-drawer-footer { padding: 20px; }
+}
+
+/* 1. Fundamentos compartidos */
+#vista-bocado .page-wrap { max-width: 1600px; margin: 0 auto; padding: 24px; }
+#vista-bocado .demo-note { padding: 9px; text-align: center; background: #f3eee2; color: #706348; font-size: 12px; }
+#vista-bocado .site-header { background: #fff; border-bottom: 1px solid #e2e8e1; }
+#vista-bocado .site-header-inner { max-width: 1100px; margin: auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+#vista-bocado .site-brand { display: flex; align-items: center; gap: 10px; background: transparent; border: 0; color: #263b32; cursor: pointer; font-size: 16px; }
+#vista-bocado .site-brand img { width: 46px; height: 46px; object-fit: contain; }
+#vista-bocado .site-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 3px; }
+#vista-bocado .nav-link, #vista-bocado .text-button { background: transparent; border: 0; color: #426b53; padding: 8px; cursor: pointer; font-size: 14px; }
+#vista-bocado .nav-link.active { color: #27553b; font-weight: bold; }
+#vista-bocado .nav-link:hover, #vista-bocado .text-button:hover { text-decoration: underline; }
+#vista-bocado .menu-toggle { display: none; }
+#vista-bocado .panel { background: #fff; border: 1px solid #e1e8e0; border-radius: 14px; padding: 24px; margin: 18px 0; box-shadow: 0 3px 12px rgba(38, 59, 50, .04); }
+#vista-bocado h1 { font-size: 30px; line-height: 1.2; }
+#vista-bocado h2 { font-size: 22px; }
+#vista-bocado h3 { font-size: 18px; }
+#vista-bocado p { line-height: 1.6; }
+#vista-bocado .view-muted { color: #31554b; font-size: 14px; }
+#vista-bocado .btn { background: #eaf0e9; color: #315b43; font-weight: 600; }
+#vista-bocado .btn.primary { background: #377351; color: #fff; }
+#vista-bocado .btn:hover:not(:disabled) { filter: brightness(.96); }
+#vista-bocado .view-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+#vista-bocado .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; color: #31554b; font-size: 14px; }
+#vista-bocado .steps strong { display: inline-block; margin-bottom: 5px; color: #263b32; font-size: 15px; }
+#vista-bocado .meal-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin: 18px 0; }
+#vista-bocado .meal-carousel-toolbar { display: flex; align-items: center; gap: 16px; margin-top: 26px; }
+#vista-bocado .meal-carousel-toolbar p { margin: 0; color: var(--verde-bosque); font-size: 17px; font-weight: 700; }
+#vista-bocado .meal-carousel-shell { position: relative; margin: 18px 0 8px; }
+#vista-bocado .carousel-control { position: absolute; z-index: 1; top: 50%; width: 42px; height: 42px; margin: 0; padding: 0; box-sizing: border-box; appearance: none; border: 0; border-radius: 50%; background: var(--verde-negro); color: transparent; cursor: pointer; line-height: 1; box-shadow: 0 3px 10px rgba(5, 31, 32, .22); transform: translateY(-50%); }
+#vista-bocado .carousel-control::before { position: absolute; top: 50%; left: 50%; width: 20px; height: 18px; background: #fff; content: ""; clip-path: polygon(0 34%, 54% 34%, 54% 0, 100% 50%, 54% 100%, 54% 66%, 0 66%); transform: translate(-50%, -50%); }
+#vista-bocado .carousel-control-prev { left: -12px; }
+#vista-bocado .carousel-control-prev::before { transform: translate(-50%, -50%) rotate(180deg); }
+#vista-bocado .carousel-control-next { right: -12px; }
+#vista-bocado .carousel-control:hover { background: var(--verde-bosque); }
+#vista-bocado .meal-carousel { display: flex; grid-template-columns: none; gap: 20px; margin: 0; padding: 2px 2px 14px; overflow-x: auto; overscroll-behavior-inline: contain; scroll-behavior: smooth; scroll-snap-type: inline mandatory; scrollbar-width: thin; scrollbar-color: var(--verde-bosque) transparent; }
+#vista-bocado .meal-card { flex: 0 0 clamp(245px, 24vw, 315px); overflow: hidden; border: 0; border-radius: 20px; background: #f6a06f; box-shadow: 0 4px 12px rgba(5, 31, 32, .12); scroll-snap-align: start; }
+#vista-bocado .meal-card img { width: 100%; height: 235px; object-fit: cover; }
+#vista-bocado .meal-content { min-height: 222px; padding: 20px; color: var(--verde-negro); }
+#vista-bocado .meal-content strong { display: block; color: var(--verde-negro); font-family: Georgia, "Times New Roman", serif; font-size: 25px; line-height: 1.02; }
+#vista-bocado .meal-content p, #vista-bocado .meal-content .view-muted { margin: 10px 0; color: var(--verde-negro) !important; font-size: 16px; }
+#vista-bocado .meal-content .btn { padding: 10px 16px; background: #00bf63; color: var(--verde-negro); font-size: 14px; }
+#vista-bocado .provider-banner { width: 100%; height: 180px; object-fit: cover; border-radius: 8px; }
+#vista-bocado .detail-images { display: flex; flex-wrap: wrap; gap: 10px; }
+#vista-bocado .detail-images img { width: 220px; max-width: 100%; height: 150px; object-fit: cover; border-radius: 8px; }
+#vista-bocado .view-form { display: grid; gap: 10px; max-width: 420px; }
+#vista-bocado .view-form input, #vista-bocado .view-form textarea { border: 1px solid #d8e1d8; background: #fff; color: #263b32; padding: 12px; border-radius: 10px; }
+#vista-bocado button:disabled { opacity: .6; cursor: not-allowed; }
+/* 2. Pie de página */
+#vista-bocado .site-footer {
+  margin-top: 72px;
+  padding: 54px 0 18px;
+  border: 0;
+  background: var(--verde-oscuro);
+  color: var(--blanco-calido);
+}
+
+#vista-bocado .footer-grid {
+  display: grid;
+  grid-template-columns: minmax(240px, 1.3fr) repeat(2, minmax(180px, 1fr));
+  gap: 48px;
+  align-items: start;
+}
+
+#vista-bocado .footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--blanco-calido);
+  cursor: pointer;
+  text-align: left;
+}
+
+#vista-bocado .footer-brand img {
+  width: 220px;
+  height: auto;
+  object-fit: contain;
+}
+
+#vista-bocado .footer-column {
+  display: grid;
+  justify-items: start;
+  gap: 9px;
+}
+
+#vista-bocado .footer-column h3 {
+  margin: 0 0 16px;
+  color: var(--verde-suave);
+  font-size: 18px;
+  font-weight: 500;
+}
+
+#vista-bocado .footer-column button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--blanco-calido);
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+#vista-bocado .footer-column button:hover { color: var(--verde-suave); }
+
+#vista-bocado .site-footer .footer-social-note {
+  margin: 12px 0 0;
+  color: var(--verde-suave);
+  font-size: 14px;
+}
+
+#vista-bocado .footer-legal {
+  margin: 42px 0 0;
+  padding: 16px 24px 0;
+  border-top: 1px solid rgba(142, 182, 155, .3);
+  color: var(--verde-suave) !important;
+  font-size: 12px !important;
+  text-align: center;
+}
+
+/* 3. Encabezado y portada de Inicio */
+#vista-bocado .home-hero {
+  position: relative;
+  width: min(92%, 1600px);
+  height: min(78vw, 720px);
+  min-height: 520px;
+  margin: 0 auto 54px;
+  overflow: hidden;
+  background: var(--verde-negro);
+}
+
+/* El encabezado se superpone a la portada, sin franja blanca superior. */
+#vista-bocado .demo-note {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  right: 0;
+  left: 0;
+  background: transparent;
+  color: var(--blanco-calido);
+  text-shadow: 0 1px 3px rgba(5, 31, 32, .8);
+}
+
+#vista-bocado .site-header {
+  position: absolute;
+  z-index: 2;
+  top: 24px;
+  right: 0;
+  left: 0;
+  background: transparent;
+  border: 0;
+}
+
+#vista-bocado .site-brand,
+#vista-bocado .nav-link {
+  color: var(--blanco-calido);
+  font-family: "Comic Sans MS", "Segoe Print", cursive;
+  font-size: 18px;
+  font-weight: 700;
+  text-shadow: 0 1px 3px rgba(5, 31, 32, .85);
+}
+
+#vista-bocado .nav-link.active {
+  color: var(--blanco);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+/* Barra de navegación principal */
+#vista-bocado .site-header-inner {
+  width: min(94%, 1840px);
+  max-width: none;
+  margin: 0 auto;
+  padding: 15px 26px;
+  border: 1px solid rgba(142, 182, 155, .18);
+  border-radius: 22px;
+  background: var(--verde-negro);
+  box-shadow: 0 8px 20px rgba(5, 31, 32, .22);
+}
+
+#vista-bocado .site-brand { gap: 0; }
+#vista-bocado .site-brand img { width: 180px; height: 88px; object-fit: contain; }
+#vista-bocado .site-brand,
+#vista-bocado .nav-link { font-family: Arial, sans-serif; font-size: 15px; letter-spacing: -.01em; text-shadow: none; }
+#vista-bocado .site-nav { gap: 8px; margin-left: auto; }
+#vista-bocado .nav-link { padding: 10px 8px; }
+#vista-bocado .nav-link.active { text-underline-offset: 6px; }
+#vista-bocado .nav-auth { margin-left: 10px; padding: 11px 18px; border-radius: 999px; background: var(--blanco-calido); color: var(--verde-negro); font-weight: 800; }
+#vista-bocado .nav-auth:hover { background: var(--verde-suave); color: var(--verde-negro); text-decoration: none; }
+#vista-bocado .demo-note { display: none; }
+#vista-bocado .site-header { position: fixed; top: 0; z-index: 20; transition: transform .3s ease; }
+#vista-bocado .site-header.header-hidden { transform: translateY(calc(-100% - 20px)); }
+#vista-bocado .site-brand img { width: 180px; height: 88px; }
+
+#vista-bocado .home-hero-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: cover;
+  object-position: center;
+}
+
+#vista-bocado .home-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(5, 31, 32, .74) 0%, rgba(5, 31, 32, .38) 18%, transparent 42%),
+    linear-gradient(90deg, rgba(5, 31, 32, .72) 0%, rgba(5, 31, 32, .34) 42%, rgba(5, 31, 32, .04) 72%, transparent 100%);
+}
+
+#vista-bocado .home-hero-overlay {
+  position: absolute;
+  z-index: 1;
+  bottom: clamp(28px, 7vw, 100px);
+  left: clamp(24px, 6vw, 96px);
+  width: min(560px, 78%);
+}
+
+#vista-bocado .home-hero-overlay h1 {
+  margin: 0 0 20px;
+  color: var(--blanco-calido);
+  font-family: "Comic Sans MS", "Segoe Print", cursive;
+  font-size: clamp(58px, 8vw, 120px);
+  font-weight: 700;
+  line-height: .82;
+  letter-spacing: -6px;
+}
+
+#vista-bocado .home-hero-overlay h1 span { display: block; }
+
+#vista-bocado .home-hero-overlay p {
+  max-width: 470px;
+  margin: 0 0 26px;
+  color: var(--blanco);
+  font-size: clamp(19px, 2vw, 29px);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+#vista-bocado .hero-cta {
+  min-width: 200px;
+  background: #00bf63;
+  color: var(--verde-negro);
+}
+
+/* 4. Vista Menú */
+#vista-bocado .menu-page {
+  padding-top: 126px;
+  padding-bottom: 64px;
+}
+
+/* Carrito */
+#vista-bocado .cart-panel { max-width: 980px; margin: 0 auto; padding: clamp(24px, 5vw, 48px); }
+#vista-bocado .cart-panel > h1 { margin-top: 0; }
+#vista-bocado .cart-item { display: grid; grid-template-columns: minmax(150px, 1fr) minmax(110px, .55fr) 110px minmax(220px, 1.3fr) auto; align-items: center; gap: 18px; padding: 20px 0; }
+#vista-bocado .cart-item > p { margin: 0; }
+#vista-bocado .cart-item label { display: grid; gap: 6px; color: var(--verde-negro); }
+#vista-bocado .cart-item input, #vista-bocado .cart-item textarea { width: 100%; box-sizing: border-box; }
+#vista-bocado .cart-item textarea { min-height: 60px; resize: vertical; }
+#vista-bocado .cart-item > .btn { align-self: center; white-space: nowrap; }
+#vista-bocado .cart-panel .view-form { max-width: 520px; margin: 32px 0 0; }
+#vista-bocado .cart-panel .view-form .primary { width: 100%; margin-top: 12px; }
+#vista-bocado .cart-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 22px; }
+#vista-bocado .cart-clear-button { background: transparent; border: 1px solid var(--verde-bosque); color: var(--verde-bosque); }
+#vista-bocado .cart-explore-button { background: var(--verde-suave); color: var(--verde-negro); }
+
+@media (max-width: 780px) {
+  #vista-bocado .cart-item { grid-template-columns: 1fr 1fr; align-items: start; }
+  #vista-bocado .cart-item > strong { grid-column: 1 / -1; }
+  #vista-bocado .cart-item > .btn { justify-self: start; }
+}
+
+/* Perfil de cliente */
+#vista-bocado .account-page { display: grid; min-height: 72vh; place-items: center; }
+#vista-bocado .account-card { width: min(100%, 680px); padding: clamp(28px, 5vw, 54px); background: var(--blanco-calido); box-shadow: 10px -10px 0 var(--verde-oscuro); }
+#vista-bocado .account-card h1 { margin: 8px 0 14px; font-family: "Comic Sans MS", "Segoe Print", cursive; font-size: clamp(46px, 6vw, 68px); line-height: .9; }
+#vista-bocado .account-intro { margin-bottom: 28px; color: var(--verde-bosque); font-size: 18px; }
+#vista-bocado .account-form { max-width: 100%; }
+#vista-bocado .account-form label { display: grid; gap: 8px; margin-bottom: 18px; color: var(--verde-negro); font-weight: 700; }
+#vista-bocado .account-form input { width: 100%; box-sizing: border-box; }
+#vista-bocado .account-role { padding: 14px 16px; border-radius: 12px; background: var(--verde-suave); color: var(--verde-bosque); }
+#vista-bocado .account-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+#vista-bocado .account-orders { background: var(--verde-suave); color: var(--verde-negro); }
+#vista-bocado .account-logout { border: 1px solid var(--verde-bosque); background: transparent; color: var(--verde-bosque); }
+#vista-bocado .account-error { color: #a93226; font-weight: 700; }
+#vista-bocado .account-message { color: var(--verde-bosque); font-weight: 700; }
+
+@media (max-width: 480px) {
+  #vista-bocado .account-actions .btn { width: 100%; }
+}
+
+/* Calificaciones del proveedor */
+#vista-bocado .customer-rating { margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(5, 31, 32, .14); }
+#vista-bocado .customer-rating p { margin: 0 0 8px; font-weight: 700; }
+#vista-bocado .customer-rating-stars { display: flex; gap: 6px; }
+#vista-bocado .customer-rating-stars button { padding: 0; border: 0; background: transparent; color: #cfe8d2; cursor: pointer; font-size: 30px; line-height: 1; }
+#vista-bocado .customer-rating-stars button.selected, #vista-bocado .customer-rating-stars button:hover { color: #ffca42; }
+#vista-bocado .customer-rating span, #vista-bocado .customer-rating-message { display: block; margin-top: 8px; color: var(--verde-bosque); font-size: 14px; font-weight: 700; }
+
+@media (max-width: 480px) {
+  #vista-bocado .cart-item { grid-template-columns: 1fr; }
+  #vista-bocado .cart-actions .btn { width: 100%; }
+}
+
+#vista-bocado .menu-page-intro {
+  position: relative;
+  margin-bottom: 38px;
+  padding: clamp(30px, 5vw, 64px);
+  overflow: hidden;
+  border: 1px solid rgba(5, 31, 32, .14);
+  border-radius: 18px;
+  background: var(--blanco-calido);
+  box-shadow: 10px -10px 0 var(--verde-oscuro);
+}
+
+#vista-bocado .menu-page-intro h1 {
+  margin: 10px 0 18px;
+  color: var(--verde-negro);
+  font-family: "Comic Sans MS", "Segoe Print", cursive;
+  font-size: clamp(48px, 6vw, 82px);
+  font-weight: 700;
+  line-height: .9;
+}
+
+#vista-bocado .menu-page-intro > p:last-child {
+  max-width: 640px;
+  margin: 0;
+  color: var(--verde-bosque);
+  font-size: clamp(18px, 1.5vw, 23px);
+  line-height: 1.45;
+}
+
+#vista-bocado .menu-provider-list > .panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 24px;
+  padding: clamp(26px, 3vw, 42px);
+  border-color: rgba(5, 31, 32, .18);
+  border-radius: 18px;
+  background: var(--verde-suave);
+  box-shadow: 9px -9px 0 var(--verde-oscuro);
+}
+
+#vista-bocado .menu-provider-list > .panel > h3 {
+  grid-column: 1 / -1;
+  margin: 0 0 12px;
+  color: var(--verde-negro);
+  font-family: "Comic Sans MS", "Segoe Print", cursive;
+  font-size: clamp(32px, 2.5vw, 44px);
+  font-weight: 700;
+  line-height: 1;
+}
+
+#vista-bocado .menu-provider-list > .panel > .view-muted {
+  grid-column: 1;
+  margin: 0 0 18px;
+  color: var(--verde-bosque);
+  font-size: clamp(18px, 1.35vw, 22px);
+  line-height: 1.45;
+}
+
+#vista-bocado .menu-provider-list > .panel > .btn {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: center;
+  justify-self: end;
+  padding: 13px 24px;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+#vista-bocado .menu-provider-list > .panel > .meal-carousel-toolbar,
+#vista-bocado .menu-provider-list > .panel > .meal-carousel-shell {
+  grid-column: 1 / -1;
+}
+
+#vista-bocado .menu-provider-list > .panel .meal-card {
+  background: var(--blanco-calido);
+}
+
+/* 5. Vista Proveedores */
+#vista-bocado .providers-page {
+  padding-top: 126px;
+  padding-bottom: 64px;
+}
+
+#vista-bocado .providers-intro {
+  position: relative;
+  margin-bottom: 42px;
+  padding: clamp(30px, 5vw, 64px);
+  border: 1px solid rgba(5, 31, 32, .14);
+  border-radius: 18px;
+  background: var(--blanco-calido);
+  box-shadow: 10px -10px 0 var(--verde-oscuro);
+}
+
+#vista-bocado .providers-intro h1 {
+  margin: 0 0 18px;
+  color: var(--verde-negro);
+  font-family: "Comic Sans MS", "Segoe Print", cursive;
+  font-size: clamp(46px, 6vw, 80px);
+  font-weight: 700;
+  line-height: .9;
+}
+
+#vista-bocado .providers-intro p {
+  max-width: 700px;
+  margin: 0;
+  color: var(--verde-bosque);
+  font-size: clamp(18px, 1.5vw, 23px);
+  line-height: 1.45;
+}
+
+#vista-bocado .providers-showcase {
+  display: grid;
+  gap: clamp(28px, 4vw, 52px);
+}
+
+#vista-bocado .provider-card {
+  display: grid;
+  grid-template-columns: minmax(300px, .95fr) minmax(320px, 1.05fr);
+  overflow: hidden;
+  border: 1px solid rgba(5, 31, 32, .18);
+  border-radius: 18px;
+  background: var(--verde-suave);
+  box-shadow: 10px -10px 0 var(--verde-oscuro);
+}
+
+#vista-bocado .provider-card:nth-child(even) .provider-card-image { order: 2; }
+
+#vista-bocado .provider-card-image { min-height: 340px; }
+#vista-bocado .provider-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#vista-bocado .provider-card-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(28px, 4vw, 56px);
+  color: var(--verde-negro);
+}
+
+#vista-bocado .provider-card-kicker {
+  margin: 0 0 12px;
+  color: var(--verde-bosque);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+
+#vista-bocado .provider-card-copy h2 {
+  margin: 0 0 14px;
+  color: var(--verde-negro);
+  font-family: "Comic Sans MS", "Segoe Print", cursive;
+  font-size: clamp(36px, 4vw, 58px);
+  font-weight: 700;
+  line-height: .9;
+}
+
+#vista-bocado .provider-card-category {
+  margin: 0 0 18px;
+  color: var(--verde-bosque);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+#vista-bocado .provider-card-description {
+  max-width: 480px;
+  margin: 0 0 22px;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+#vista-bocado .provider-card-meta {
+  margin: 0 0 26px;
+  color: var(--verde-bosque);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+#vista-bocado .provider-card-copy .btn {
+  margin-top: auto;
+  padding: 13px 24px;
+  font-size: 16px;
+}
+
+#vista-bocado .provider-join {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  margin-top: clamp(36px, 5vw, 64px);
+  padding: clamp(30px, 5vw, 58px);
+  border: 1px solid rgba(5, 31, 32, .14);
+  border-radius: 18px;
+  background: var(--blanco-calido);
+  box-shadow: 10px -10px 0 var(--verde-oscuro);
+}
+
+#vista-bocado .provider-join h2 {
+  max-width: 760px;
+  margin: 0 0 16px;
+  color: var(--verde-negro);
+  font-family: "Comic Sans MS", "Segoe Print", cursive;
+  font-size: clamp(34px, 4vw, 56px);
+  font-weight: 700;
+  line-height: .95;
+}
+
+#vista-bocado .provider-join > div > p:last-child {
+  max-width: 700px;
+  margin: 0;
+  color: var(--verde-bosque);
+  font-size: clamp(17px, 1.35vw, 21px);
+  line-height: 1.45;
+}
+
+#vista-bocado .provider-join .btn {
+  flex: 0 0 auto;
+  padding: 15px 28px;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+/* 6. Perfil de proveedor */
+#vista-bocado .meal-detail-page { padding-top: 126px; padding-bottom: 64px; }
+#vista-bocado .meal-detail-back { margin-bottom: 22px; }
+#vista-bocado .meal-detail-hero { display: grid; grid-template-columns: minmax(320px, .8fr) minmax(420px, 1.2fr); height: 460px; overflow: hidden; border-radius: 18px; background: var(--verde-principal); box-shadow: 10px -10px 0 var(--verde-oscuro); }
+#vista-bocado .meal-detail-intro { display: flex; flex-direction: column; justify-content: flex-start; padding: clamp(54px, 5vw, 78px) clamp(28px, 4vw, 58px) 28px; color: var(--blanco-calido); }
+#vista-bocado .meal-detail-intro .section-kicker { color: var(--verde-suave); }
+#vista-bocado .meal-detail-intro h1 { margin: 12px 0 22px; font-family: "Comic Sans MS", "Segoe Print", cursive; font-size: clamp(42px, 4.4vw, 64px); font-weight: 700; line-height: .9; }
+#vista-bocado .meal-detail-divider { width: min(230px, 70%); height: 5px; margin-bottom: 28px; background: var(--blanco-calido); }
+#vista-bocado .meal-detail-intro > p:last-child { max-width: 510px; margin: 0; font-size: clamp(17px, 1.35vw, 21px); line-height: 1.55; }
+#vista-bocado .meal-detail-advance-note { max-width: 470px; margin: 16px 0 0 !important; color: var(--blanco-calido); font-size: 16px !important; line-height: 1.35 !important; }
+#vista-bocado .meal-detail-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+#vista-bocado .meal-detail-data { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin: 0; background: var(--verde-suave); }
+#vista-bocado .meal-detail-data article { display: grid; align-content: center; min-height: 138px; padding: 24px; background: var(--blanco-calido); }
+#vista-bocado .meal-detail-data span { margin-bottom: 10px; color: var(--verde-bosque); font-size: 12px; font-weight: 800; letter-spacing: .08em; }
+#vista-bocado .meal-detail-data strong, #vista-bocado .meal-detail-data .text-button { padding: 0; color: var(--verde-negro); font-size: clamp(18px, 1.35vw, 22px); font-weight: 700; text-align: left; }
+#vista-bocado .meal-detail-ingredients { display: grid; grid-template-columns: 1.1fr .9fr; align-items: stretch; margin-top: 42px; overflow: hidden; border: 1px solid rgba(5, 31, 32, .16); border-radius: 18px; background: var(--blanco-calido); box-shadow: 10px -10px 0 var(--verde-oscuro); }
+#vista-bocado .meal-detail-ingredients > div { padding: clamp(32px, 5vw, 64px); }
+#vista-bocado .meal-detail-ingredients h2 { margin: 10px 0 20px; font-family: "Comic Sans MS", "Segoe Print", cursive; font-size: clamp(38px, 4vw, 60px); font-weight: 700; line-height: .92; }
+#vista-bocado .meal-detail-ingredients ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 22px; max-width: 620px; margin: 0; padding: 0; list-style: none; color: var(--verde-bosque); font-size: clamp(17px, 1.35vw, 21px); }
+#vista-bocado .meal-detail-ingredients li { display: flex; align-items: center; gap: 10px; }
+#vista-bocado .meal-detail-ingredients li::before { width: 9px; height: 9px; flex: 0 0 9px; border-radius: 50%; background: var(--verde-principal); content: ""; }
+#vista-bocado .meal-detail-ingredients-icon { display: grid; min-height: 280px; place-items: center; background: var(--verde-suave); }
+#vista-bocado .meal-detail-ingredients-icon img { width: min(220px, 54%); height: auto; object-fit: contain; }
+#vista-bocado .meal-detail-order-panel { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; min-height: 280px; overflow: hidden; background: var(--verde-suave); }
+#vista-bocado .meal-detail-order-panel > label { position: relative; z-index: 1; width: 100%; padding: 16px 22px; border-radius: 30px; background: #dcefe0; color: var(--verde-negro); font-size: 18px; text-align: center; }
+#vista-bocado .meal-detail-order-panel > label { width: auto; padding: 0; border-radius: 0; background: transparent; font-size: 18px; font-weight: 800; text-align: left; }
+#vista-bocado .meal-detail-order-panel textarea { position: relative; z-index: 1; width: 100%; min-height: 72px; box-sizing: border-box; padding: 12px; border: 1px solid rgba(5, 31, 32, .22); border-radius: 10px; background: var(--blanco-calido); color: var(--verde-negro); font: inherit; resize: vertical; }
+#vista-bocado .meal-detail-order-actions { position: relative; z-index: 1; display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 999px; background: var(--verde-principal); color: var(--blanco-calido); }
+#vista-bocado .meal-detail-order-actions input { width: 48px; border: 0; border-radius: 6px; padding: 5px; color: var(--verde-negro); text-align: center; }
+#vista-bocado .meal-detail-order-panel img { position: absolute; right: -15px; bottom: -18px; width: 150px; height: auto; opacity: .48; }
+#vista-bocado .meal-detail-order-panel .btn { position: relative; z-index: 1; align-self: center; margin-top: auto; padding: 14px 32px; background: var(--verde-negro); color: var(--blanco-calido); font-size: 16px; }
+#vista-bocado .meal-detail-menu { margin-top: clamp(54px, 8vw, 100px); }
+#vista-bocado .meal-detail-menu header { max-width: 760px; margin-bottom: 30px; }
+#vista-bocado .meal-detail-menu h2 { margin: 10px 0 16px; color: var(--blanco-calido); font-family: "Comic Sans MS", "Segoe Print", cursive; font-size: clamp(40px, 5vw, 66px); font-weight: 700; line-height: .9; }
+#vista-bocado .meal-detail-menu header > p:last-child { margin: 0; color: var(--verde-suave); font-size: clamp(17px, 1.35vw, 21px); }
+#vista-bocado .meal-detail-menu .section-kicker { color: var(--verde-suave); }
+#vista-bocado .meal-detail-menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+#vista-bocado .meal-detail-menu-grid article { overflow: hidden; border-radius: 18px; background: var(--blanco-calido); box-shadow: 7px -7px 0 var(--verde-oscuro); }
+#vista-bocado .meal-detail-menu-grid img { display: block; width: 100%; height: 190px; object-fit: cover; }
+#vista-bocado .meal-detail-menu-grid article > div { padding: 20px; }
+#vista-bocado .meal-detail-menu-grid h3 { margin: 0 0 10px; color: var(--verde-negro); font-family: "Comic Sans MS", "Segoe Print", cursive; font-size: 27px; line-height: .96; }
+#vista-bocado .meal-detail-menu-grid p { margin: 0 0 18px; color: var(--verde-bosque); font-size: 17px; }
+#vista-bocado .meal-detail-menu-grid .btn { background: var(--verde-negro); color: var(--blanco-calido); }
+#vista-bocado .meal-detail-note { margin: 36px 0 0; color: var(--blanco-calido); font-size: 15px; text-align: center; }
+/* 7. Vista de acceso */
+#vista-bocado .auth-page { display: grid; min-height: 100vh; padding-top: 126px; padding-bottom: 64px; place-items: center; }
+#vista-bocado .auth-card { display: grid; grid-template-columns: minmax(300px, .9fr) minmax(360px, 1.1fr); width: min(100%, 1180px); overflow: hidden; border-radius: 20px; background: var(--verde-principal); box-shadow: 10px -10px 0 var(--verde-oscuro); }
+#vista-bocado .auth-intro { display: flex; flex-direction: column; justify-content: center; min-height: 600px; padding: clamp(34px, 5vw, 72px); color: var(--blanco-calido); }
+#vista-bocado .auth-intro img { width: min(230px, 70%); margin-bottom: 42px; object-fit: contain; }
+#vista-bocado .auth-intro .section-kicker { color: var(--verde-suave); }
+#vista-bocado .auth-intro h1 { margin: 10px 0 20px; font-family: "Comic Sans MS", "Segoe Print", cursive; font-size: clamp(46px, 5vw, 72px); font-weight: 700; line-height: .9; }
+#vista-bocado .auth-intro > p:not(.section-kicker) { max-width: 450px; margin: 0 0 30px; font-size: 18px; line-height: 1.5; }
+#vista-bocado .auth-role-switch, #vista-bocado .auth-mode-switch { display: flex; flex-wrap: wrap; gap: 10px; }
+#vista-bocado .auth-role-switch button, #vista-bocado .auth-mode-switch button { padding: 10px 14px; border: 1px solid rgba(248, 248, 239, .55); border-radius: 999px; background: transparent; color: inherit; cursor: pointer; font: inherit; font-weight: 700; }
+#vista-bocado .auth-role-switch button.active { border-color: var(--blanco-calido); background: var(--blanco-calido); color: var(--verde-negro); }
+#vista-bocado .auth-form-panel { padding: clamp(34px, 5vw, 72px); background: var(--blanco-calido); }
+#vista-bocado .auth-mode-switch { margin-bottom: 34px; }
+#vista-bocado .auth-mode-switch button { border-color: rgba(5, 31, 32, .25); color: var(--verde-negro); }
+#vista-bocado .auth-mode-switch button.active { border-color: var(--verde-negro); background: var(--verde-negro); color: var(--blanco-calido); }
+#vista-bocado .auth-form-panel h2 { margin: 0 0 10px; color: var(--verde-negro); font-family: "Comic Sans MS", "Segoe Print", cursive; font-size: clamp(36px, 4vw, 54px); line-height: .9; }
+#vista-bocado .auth-form-panel > p { margin: 0 0 26px; color: var(--verde-bosque); }
+#vista-bocado .auth-form-panel .view-form { max-width: none; }
+#vista-bocado .auth-form-panel .btn { margin-top: 10px; background: var(--verde-negro); color: var(--blanco-calido); }
+
+/* 8. Vista Contacto */
+#vista-bocado .contact-page { padding-top: 126px; padding-bottom: 64px; }
+#vista-bocado .contact-shell { overflow: hidden; border-radius: 18px; background: var(--blanco-calido); box-shadow: 10px -10px 0 var(--verde-oscuro); }
+#vista-bocado .contact-hero { display: grid; grid-template-columns: minmax(280px, .8fr) minmax(360px, 1.2fr); background: var(--blanco-calido); }
+#vista-bocado .contact-intro { display: flex; flex-direction: column; justify-content: center; padding: clamp(32px, 5vw, 70px); background: var(--verde-suave); }
+#vista-bocado .contact-intro h1 { margin: 10px 0 24px; color: var(--verde-negro); font-family: "Comic Sans MS", "Segoe Print", cursive; font-size: clamp(54px, 6vw, 88px); font-weight: 700; line-height: .85; }
+#vista-bocado .contact-intro > p { max-width: 430px; margin: 0 0 20px; color: var(--verde-bosque); font-size: clamp(17px, 1.35vw, 21px); line-height: 1.55; }
+#vista-bocado .contact-intro small { color: var(--verde-bosque); font-size: 14px; }
+#vista-bocado .contact-form-wrap { padding: clamp(32px, 5vw, 70px); }
+#vista-bocado .contact-form-wrap h2 { margin: 0 0 28px; color: var(--verde-negro); font-family: "Comic Sans MS", "Segoe Print", cursive; font-size: clamp(36px, 4vw, 56px); line-height: .9; }
+#vista-bocado .contact-form-wrap .view-form { max-width: none; gap: 8px; }
+#vista-bocado .contact-form-wrap label { color: var(--verde-bosque); font-size: 14px; font-weight: 800; }
+#vista-bocado .contact-form-wrap input, #vista-bocado .contact-form-wrap textarea { border-color: rgba(5, 31, 32, .25); background: var(--blanco); font-size: 16px; }
+#vista-bocado .contact-form-wrap textarea { min-height: 120px; resize: vertical; }
+#vista-bocado .contact-form-wrap .btn { align-self: start; margin-top: 10px; padding: 13px 24px; background: var(--verde-negro); color: var(--blanco-calido); }
+#vista-bocado .contact-faq { padding: clamp(32px, 5vw, 64px); border-top: 1px solid rgba(5, 31, 32, .16); }
+#vista-bocado .contact-faq header { margin-bottom: 26px; }
+#vista-bocado .contact-faq .section-kicker { color: var(--verde-suave); }
+#vista-bocado .contact-faq h2 { margin: 10px 0 0; color: var(--verde-negro); font-family: "Comic Sans MS", "Segoe Print", cursive; font-size: clamp(40px, 5vw, 66px); font-weight: 700; line-height: .9; }
+#vista-bocado .contact-faq details { margin: 0; padding: 22px 0; border: 0; border-bottom: 1px solid rgba(5, 31, 32, .16); border-radius: 0; background: transparent; }
+#vista-bocado .contact-faq summary { color: var(--verde-negro); cursor: pointer; font-size: 18px; font-weight: 800; }
+#vista-bocado .contact-faq details p { margin: 14px 0 0; color: var(--verde-bosque); font-size: 16px; }
+
+#vista-bocado .provider-profile-page { padding-top: 126px; padding-bottom: 64px; }
+
+#vista-bocado .provider-profile-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(380px, .9fr);
+  min-height: 620px;
+  overflow: hidden;
+  border: 1px solid rgba(5, 31, 32, .16);
+  border-radius: 18px;
+  background: var(--blanco-calido);
+  box-shadow: 10px -10px 0 var(--verde-oscuro);
+}
+
+#vista-bocado .provider-profile-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(32px, 5vw, 70px);
+  color: var(--verde-negro);
+}
+
+#vista-bocado .provider-back { margin-bottom: clamp(28px, 4vw, 54px); }
+#vista-bocado .provider-profile-copy h1 {
+  margin: 10px 0 16px;
+  font-family: "Comic Sans MS", "Segoe Print", cursive;
+  font-size: clamp(46px, 5vw, 78px);
+  font-weight: 700;
+  line-height: .9;
+}
+
+#vista-bocado .provider-profile-category { margin: 0 0 26px; color: var(--verde-bosque); font-size: clamp(19px, 1.5vw, 24px); font-weight: 700; }
+#vista-bocado .provider-profile-bio { max-width: 690px; margin: 0 0 30px; font-size: clamp(17px, 1.35vw, 21px); line-height: 1.55; }
+
+#vista-bocado .provider-profile-info { width: 100%; max-width: 720px; border-top: 1px solid rgba(5, 31, 32, .16); }
+#vista-bocado .provider-profile-info p { display: grid; grid-template-columns: 145px 1fr; gap: 16px; margin: 0; padding: 15px 0; border-bottom: 1px solid rgba(5, 31, 32, .16); font-size: 16px; line-height: 1.4; }
+#vista-bocado .provider-profile-info strong { color: var(--verde-bosque); }
+#vista-bocado .provider-profile-note { margin: 24px 0 0; color: var(--verde-bosque); font-size: 15px; }
+#vista-bocado .provider-profile-title-row { display: flex; align-items: center; gap: 20px; }
+#vista-bocado .provider-profile-title-row h1 { flex: 0 1 auto; }
+#vista-bocado .provider-rating { color: #ffca42; font-size: clamp(28px, 3vw, 42px); letter-spacing: 3px; line-height: 1; white-space: nowrap; }
+#vista-bocado .provider-rating i { color: #cfe8d4; font-style: normal; }
+#vista-bocado .provider-back { padding: 15px 26px; background: var(--verde-bosque); color: var(--blanco-calido); font-size: 17px; }
+#vista-bocado .provider-back:hover:not(:disabled) { background: var(--verde-negro); }
+#vista-bocado .provider-order-menu { margin-top: 20px; padding: 14px 28px; background: var(--verde-negro); color: var(--blanco-calido); font-size: 16px; }
+
+#vista-bocado .provider-profile-image { min-height: 100%; background: var(--verde-oscuro); }
+#vista-bocado .provider-profile-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+#vista-bocado .provider-profile-menu { margin-top: clamp(54px, 8vw, 100px); padding: clamp(30px, 5vw, 64px); border: 1px solid rgba(5, 31, 32, .16); border-radius: 18px; background: var(--verde-suave); box-shadow: 10px -10px 0 var(--verde-oscuro); }
+#vista-bocado .provider-profile-menu header { max-width: 760px; margin-bottom: 32px; }
+#vista-bocado .provider-profile-menu h2 { margin: 10px 0 16px; font-family: "Comic Sans MS", "Segoe Print", cursive; font-size: clamp(40px, 5vw, 66px); font-weight: 700; line-height: .9; }
+#vista-bocado .provider-profile-menu header > p:last-child { margin: 0; color: var(--verde-bosque); font-size: clamp(17px, 1.35vw, 21px); }
+#vista-bocado .provider-profile-menu .meal-list { margin: 0; }
+#vista-bocado .provider-profile-menu button + .meal-list { margin-top: 24px; }
+#vista-bocado .provider-profile-menu .meal-card { background: var(--blanco-calido); }
+
+#vista-bocado .provider-recommendations { margin-top: clamp(54px, 8vw, 100px); }
+#vista-bocado .provider-recommendations header { max-width: 820px; margin-bottom: 30px; }
+#vista-bocado .provider-recommendations h2 { margin: 10px 0 0; color: var(--blanco-calido); font-family: "Comic Sans MS", "Segoe Print", cursive; font-size: clamp(36px, 4vw, 58px); font-weight: 700; line-height: .94; }
+#vista-bocado .provider-recommendations .section-kicker { color: var(--verde-suave); }
+#vista-bocado .provider-recommendation-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+#vista-bocado .provider-recommendation-card { display: grid; grid-template-columns: minmax(150px, .75fr) 1fr; overflow: hidden; border: 1px solid rgba(5, 31, 32, .18); border-radius: 18px; background: var(--blanco-calido); box-shadow: 7px -7px 0 var(--verde-oscuro); }
+#vista-bocado .provider-recommendation-card > img { width: 100%; height: 100%; min-height: 220px; object-fit: cover; }
+#vista-bocado .provider-recommendation-card > div { display: flex; flex-direction: column; align-items: flex-start; padding: 26px; }
+#vista-bocado .provider-recommendation-card p { margin: 0 0 10px; color: var(--verde-bosque); font-size: 15px; font-weight: 700; }
+#vista-bocado .provider-recommendation-card h3 { margin: 0 0 22px; color: var(--verde-negro); font-family: "Comic Sans MS", "Segoe Print", cursive; font-size: clamp(27px, 2.2vw, 38px); line-height: .95; }
+#vista-bocado .provider-recommendation-card .btn { margin-top: auto; background: var(--verde-negro); color: var(--blanco-calido); }
+
+/* 7. Vista Nosotros */
+#vista-bocado .about-page { padding-top: 0; padding-bottom: 64px; }
+#vista-bocado .about-hero { padding: 112px 0 54px; overflow: hidden; background: var(--verde-suave); }
+#vista-bocado .about-hero-heading { display: grid; justify-items: center; margin-bottom: 44px; color: var(--verde-negro); text-align: center; }
+#vista-bocado .about-hero-heading span { font-size: 30px; line-height: 1; }
+#vista-bocado .about-hero-heading p { margin: 8px 0 0; font-size: 17px; font-weight: 700; }
+#vista-bocado .about-hero-heading h1 { margin: 2px 0 0; font-family: "Comic Sans MS", "Segoe Print", cursive; font-size: clamp(40px, 5vw, 72px); font-weight: 700; line-height: .9; }
+#vista-bocado .about-carousel { position: relative; }
+#vista-bocado .about-gallery { display: flex; align-items: center; gap: 18px; width: 100%; padding: 2px 24px 16px; overflow-x: hidden; scrollbar-width: none; }
+#vista-bocado .about-gallery-image { display: block; flex: 0 0 clamp(190px, 22vw, 310px); height: clamp(230px, 29vw, 400px); object-fit: cover; }
+#vista-bocado .about-gallery-image.image-1, #vista-bocado .about-gallery-image.image-5 { height: clamp(190px, 21vw, 300px); }
+#vista-bocado .about-gallery-image.image-3 { height: clamp(170px, 18vw, 270px); }
+#vista-bocado .about-story { padding-top: clamp(52px, 8vw, 110px); }
+#vista-bocado .about-story-copy { max-width: 920px; margin: 0 auto; padding: clamp(30px, 5vw, 64px); border: 1px solid rgba(5, 31, 32, .14); border-radius: 18px; background: var(--blanco-calido); box-shadow: 10px -10px 0 var(--verde-oscuro); }
+#vista-bocado .about-story-copy h2 { margin: 10px 0 26px; color: var(--verde-negro); font-family: "Comic Sans MS", "Segoe Print", cursive; font-size: clamp(38px, 5vw, 64px); font-weight: 700; line-height: .92; }
+#vista-bocado .about-story-copy > p:not(.section-kicker) { max-width: 780px; margin: 0 0 18px; color: var(--verde-bosque); font-size: clamp(17px, 1.35vw, 21px); line-height: 1.55; }
+#vista-bocado .about-story-copy .btn { margin-top: 10px; padding: 14px 26px; font-size: 16px; }
+
+/* Propósito y meal prep */
+#vista-bocado .meal-prep-section {
+  display: grid;
+  grid-template-columns: minmax(320px, .95fr) minmax(420px, 1.05fr);
+  gap: 0;
+  margin-top: clamp(52px, 8vw, 110px);
+  overflow: hidden;
+  border: 1px solid rgba(5, 31, 32, .18);
+  border-radius: 18px;
+  background: var(--verde-principal);
+  box-shadow: 10px -10px 0 var(--verde-oscuro);
+}
+
+#vista-bocado .meal-prep-image { min-height: 620px; }
+#vista-bocado .meal-prep-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+#vista-bocado .meal-prep-content { padding: clamp(30px, 4vw, 58px); color: var(--blanco-calido); }
+#vista-bocado .meal-prep-content .section-kicker { color: var(--verde-suave); }
+#vista-bocado .meal-prep-content h2 { margin: 10px 0 24px; font-family: "Comic Sans MS", "Segoe Print", cursive; font-size: clamp(40px, 5vw, 66px); font-weight: 700; line-height: .9; }
+#vista-bocado .meal-prep-content > p { max-width: 680px; margin: 0 0 30px; font-size: clamp(17px, 1.35vw, 21px); line-height: 1.55; }
+#vista-bocado .meal-prep-points { display: grid; gap: 12px; }
+#vista-bocado .meal-prep-points article { display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: 18px; padding: 18px; border: 1px solid rgba(248, 248, 239, .4); background: rgba(5, 31, 32, .17); }
+#vista-bocado .meal-prep-points span { display: grid; min-height: 48px; place-items: center; background: var(--blanco-calido); color: var(--verde-negro); font-size: 17px; font-weight: 800; }
+#vista-bocado .meal-prep-points p { margin: 0; font-size: 16px; line-height: 1.4; }
+#vista-bocado .meal-prep-points strong { color: var(--verde-suave); }
+
+/* 8. Contenido de Inicio */
+#vista-bocado .home-content { padding-top: 42px; padding-bottom: 56px; }
+#vista-bocado .home-content .panel,
+#vista-bocado .home-content > section:not(.panel) {
+  position: relative;
+  margin: 0 auto 42px;
+  padding: 32px;
+  background: var(--blanco-calido);
+  border: 2px solid rgba(5, 31, 32, .12);
+  box-shadow: 9px -9px 0 var(--verde-bosque), 14px -14px 0 rgba(5, 31, 32, .35);
+}
+
+#vista-bocado .home-content h2 {
+  color: var(--verde-negro);
+  font-family: "Comic Sans MS", "Segoe Print", cursive;
+  font-size: clamp(32px, 4vw, 55px);
+  line-height: 1;
+}
+
+#vista-bocado .home-content p,
+#vista-bocado .home-content .view-muted { color: var(--verde-bosque); }
+
+#vista-bocado .how-it-works .steps {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 34px;
+}
+
+#vista-bocado .step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  min-height: 132px;
+  padding: 20px;
+  background: var(--blanco);
+  border: 1px solid rgba(5, 31, 32, .12);
+  border-radius: 14px;
+}
+
+#vista-bocado .step-icon {
+  display: grid;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--verde-suave);
+}
+
+#vista-bocado .step-icon img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+#vista-bocado .step-item strong {
+  display: block;
+  margin: 2px 0 8px;
+  color: var(--verde-negro);
+  font-size: clamp(18px, 1.25vw, 22px);
+  line-height: 1.2;
+}
+
+#vista-bocado .step-item p {
+  margin: 0;
+  color: var(--verde-bosque);
+  font-size: clamp(16px, 1vw, 19px);
+  line-height: 1.45;
+}
+
+#vista-bocado .home-showcase {
+  padding: clamp(32px, 5vw, 70px);
+}
+
+#vista-bocado .home-showcase .how-it-works {
+  padding-bottom: clamp(36px, 5vw, 64px);
+  border-bottom: 2px solid rgba(5, 31, 32, .14);
+}
+
+#vista-bocado .weekly-provider-list {
+  padding-top: clamp(36px, 5vw, 64px);
+  padding-right: clamp(18px, 3vw, 42px);
+  padding-bottom: clamp(28px, 4vw, 52px);
+  padding-left: clamp(18px, 3vw, 42px);
+}
+
+/* Bloques de cada proveedor dentro de la sección de menús */
+#vista-bocado .weekly-provider-list > .panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 24px;
+  background: var(--verde-suave);
+  border-color: rgba(5, 31, 32, .18);
+}
+
+#vista-bocado .weekly-provider-list > .panel .meal-card {
+  background: var(--blanco-calido);
+  border-color: rgba(5, 31, 32, .12);
+}
+
+#vista-bocado .weekly-provider-list > .panel > h3 {
+  grid-column: 1 / -1;
+  margin: 0 0 12px;
+  color: var(--verde-negro);
+  font-family: "Comic Sans MS", "Segoe Print", cursive;
+  font-size: clamp(27px, 2.1vw, 38px);
+  line-height: 1;
+}
+
+#vista-bocado .weekly-provider-list > .panel > .view-muted {
+  grid-column: 1;
+  margin: 0 0 18px;
+  color: var(--verde-bosque);
+  font-size: clamp(16px, 1.15vw, 20px);
+  line-height: 1.45;
+}
+
+#vista-bocado .weekly-provider-list > .panel > .btn {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: center;
+  justify-self: end;
+  padding: 13px 24px;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+#vista-bocado .weekly-provider-list > .panel > .meal-carousel-toolbar,
+#vista-bocado .weekly-provider-list > .panel > .meal-carousel-shell {
+  grid-column: 1 / -1;
+}
+
+#vista-bocado .weekly-provider-list > .btn {
+  display: block;
+  margin: 24px auto 0;
+  padding: 14px 30px;
+  background: var(--verde-negro);
+  color: var(--blanco);
+  font-size: 16px;
+}
+
+#vista-bocado .weekly-provider-list > .btn:hover:not(:disabled) {
+  background: var(--verde-bosque);
+}
+
+#vista-bocado .weekly-introduction {
+  max-width: 960px;
+  margin: 18px 0 36px;
+  color: var(--verde-bosque);
+  font-size: clamp(19px, 1.55vw, 27px);
+  line-height: 1.42;
+}
+
+#vista-bocado .weekly-introduction strong {
+  display: block;
+  margin-top: 8px;
+  color: var(--verde-negro);
+}
+
+/* 9. Movimiento y transiciones */
+@keyframes vista-aparece {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes elemento-aparece {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#vista-bocado main { animation: vista-aparece .45s ease-out both; }
+#vista-bocado main > * { animation: elemento-aparece .55s ease-out both; }
+#vista-bocado main > *:nth-child(2) { animation-delay: .08s; }
+#vista-bocado main > *:nth-child(3) { animation-delay: .16s; }
+
+#vista-bocado .btn,
+#vista-bocado .meal-card,
+#vista-bocado .provider-card,
+#vista-bocado .provider-recommendation-card,
+#vista-bocado .meal-detail-menu-grid article {
+  transition: transform .22s ease, box-shadow .22s ease, background-color .22s ease;
+}
+
+#vista-bocado .btn:hover:not(:disabled) { transform: translateY(-2px); }
+#vista-bocado .meal-card:hover,
+#vista-bocado .provider-card:hover,
+#vista-bocado .provider-recommendation-card:hover,
+#vista-bocado .meal-detail-menu-grid article:hover { transform: translateY(-5px); }
+
+@media (prefers-reduced-motion: reduce) {
+  #vista-bocado *,
+  #vista-bocado *::before,
+  #vista-bocado *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* 10. Adaptación móvil */
+@media (max-width: 700px) {
+  #vista-bocado .site-header-inner { flex-wrap: wrap; }
+  #vista-bocado .site-header { top: 0; }
+  #vista-bocado .menu-toggle { display: block; }
+  #vista-bocado .site-nav { display: none; width: 100%; flex-direction: column; align-items: flex-start; }
+  #vista-bocado .site-nav.open { display: flex; }
+  #vista-bocado .site-nav.open {
+    padding: 12px;
+    background: rgba(5, 31, 32, .9);
+    border-radius: 12px;
+  }
+  #vista-bocado .page-wrap { padding: 16px 18px; }
+  #vista-bocado .menu-page { padding-top: 104px; padding-bottom: 40px; }
+  #vista-bocado .menu-page-intro { margin-bottom: 30px; box-shadow: 6px -6px 0 var(--verde-oscuro); }
+  #vista-bocado .menu-provider-list > .panel { box-shadow: 6px -6px 0 var(--verde-oscuro); }
+  #vista-bocado .providers-page { padding-top: 104px; padding-bottom: 40px; }
+  #vista-bocado .providers-intro { margin-bottom: 30px; box-shadow: 6px -6px 0 var(--verde-oscuro); }
+  #vista-bocado .provider-card { grid-template-columns: 1fr; box-shadow: 6px -6px 0 var(--verde-oscuro); }
+  #vista-bocado .provider-card:nth-child(even) .provider-card-image { order: 0; }
+  #vista-bocado .provider-card-image { min-height: 230px; }
+  #vista-bocado .provider-join { align-items: flex-start; flex-direction: column; gap: 24px; box-shadow: 6px -6px 0 var(--verde-oscuro); }
+  #vista-bocado .provider-profile-page { padding-top: 104px; padding-bottom: 40px; }
+  #vista-bocado .contact-page { padding-top: 104px; padding-bottom: 40px; }
+  #vista-bocado .auth-page { min-height: auto; padding-top: 104px; padding-bottom: 40px; }
+  #vista-bocado .auth-card { grid-template-columns: 1fr; box-shadow: 6px -6px 0 var(--verde-oscuro); }
+  #vista-bocado .auth-intro { min-height: 0; padding: 36px 24px; }
+  #vista-bocado .auth-intro img { width: 180px; margin-bottom: 26px; }
+  #vista-bocado .auth-form-panel { padding: 36px 24px; }
+  #vista-bocado .contact-shell { box-shadow: 6px -6px 0 var(--verde-oscuro); }
+  #vista-bocado .contact-hero { grid-template-columns: 1fr; }
+  #vista-bocado .contact-intro { padding: 32px 24px; }
+  #vista-bocado .contact-form-wrap { padding: 32px 24px; }
+  #vista-bocado .contact-faq { padding: 32px 24px; }
+  #vista-bocado .meal-detail-page { padding-top: 104px; padding-bottom: 40px; }
+  #vista-bocado .meal-detail-hero { grid-template-columns: 1fr; height: auto; box-shadow: 6px -6px 0 var(--verde-oscuro); }
+  #vista-bocado .meal-detail-image { min-height: 280px; order: -1; }
+  #vista-bocado .meal-detail-data { grid-template-columns: repeat(2, 1fr); }
+  #vista-bocado .meal-detail-data article { min-height: 118px; padding: 18px; }
+  #vista-bocado .meal-detail-ingredients { grid-template-columns: 1fr; box-shadow: 6px -6px 0 var(--verde-oscuro); }
+  #vista-bocado .meal-detail-ingredients-icon { min-height: 220px; }
+  #vista-bocado .meal-detail-order-panel { min-height: 260px; }
+  #vista-bocado .meal-detail-ingredients ul { grid-template-columns: 1fr; }
+  #vista-bocado .provider-profile-layout { grid-template-columns: 1fr; min-height: 0; box-shadow: 6px -6px 0 var(--verde-oscuro); }
+  #vista-bocado .provider-profile-copy { padding: 30px 24px; }
+  #vista-bocado .provider-profile-title-row { align-items: flex-start; flex-direction: column; gap: 10px; }
+  #vista-bocado .provider-profile-image { min-height: 300px; order: -1; }
+  #vista-bocado .provider-profile-info p { grid-template-columns: 1fr; gap: 5px; }
+  #vista-bocado .provider-profile-menu { margin-top: 54px; box-shadow: 6px -6px 0 var(--verde-oscuro); }
+  #vista-bocado .provider-recommendations { margin-top: 54px; }
+  #vista-bocado .provider-recommendation-grid { grid-template-columns: 1fr; }
+  #vista-bocado .provider-recommendation-card { grid-template-columns: 130px 1fr; }
+  #vista-bocado .provider-recommendation-card > img { min-height: 100%; }
+  #vista-bocado .provider-recommendation-card > div { padding: 20px; }
+  #vista-bocado .about-page { padding-bottom: 40px; }
+  #vista-bocado .about-hero { padding-top: 104px; padding-bottom: 38px; }
+  #vista-bocado .about-hero-heading { margin-bottom: 30px; }
+  #vista-bocado .about-gallery { gap: 12px; padding: 2px 54px 14px; transform: none; }
+  #vista-bocado .about-gallery-image { flex-basis: 170px; height: 250px; }
+  #vista-bocado .about-gallery-image.image-1, #vista-bocado .about-gallery-image.image-5 { height: 195px; }
+  #vista-bocado .about-gallery-image.image-3 { height: 175px; }
+  #vista-bocado .about-story-copy { box-shadow: 6px -6px 0 var(--verde-oscuro); }
+  #vista-bocado .meal-prep-section { grid-template-columns: 1fr; margin-top: 54px; box-shadow: 6px -6px 0 var(--verde-oscuro); }
+  #vista-bocado .meal-prep-image { min-height: 280px; }
+  #vista-bocado .meal-prep-points article { grid-template-columns: 66px 1fr; gap: 14px; padding: 14px; }
+  #vista-bocado .meal-prep-points span { min-height: 42px; font-size: 14px; }
+  #vista-bocado .menu-provider-list > .panel { grid-template-columns: 1fr; }
+  #vista-bocado .menu-provider-list > .panel > .btn { grid-column: 1; grid-row: auto; justify-self: start; }
+  #vista-bocado .weekly-provider-list > .panel { grid-template-columns: 1fr; }
+  #vista-bocado .weekly-provider-list > .panel > .btn { grid-column: 1; grid-row: auto; justify-self: start; }
+  #vista-bocado .steps { grid-template-columns: 1fr; gap: 0; }
+  #vista-bocado .how-it-works .steps { grid-template-columns: 1fr; gap: 14px; }
+  #vista-bocado .step-item { min-height: 0; padding: 18px; }
+  #vista-bocado .home-showcase { padding: 26px 18px; }
+  #vista-bocado .home-showcase .how-it-works { padding-bottom: 32px; }
+  #vista-bocado .weekly-provider-list {
+    padding: 32px 0 26px;
+  }
+  #vista-bocado .weekly-introduction { margin-bottom: 28px; font-size: 18px; }
+  #vista-bocado .home-hero { width: 100%; height: 620px; min-height: 0; margin: 0 0 36px; }
+  #vista-bocado .home-hero-overlay { right: 24px; bottom: 42px; left: 24px; width: auto; }
+  #vista-bocado .home-hero-overlay h1 { font-size: clamp(58px, 18vw, 86px); letter-spacing: -4px; }
+  #vista-bocado .home-hero-overlay p { font-size: 19px; }
+  #vista-bocado .home-content { padding-top: 32px; padding-bottom: 36px; }
+  #vista-bocado .home-content .panel,
+  #vista-bocado .home-content > section:not(.panel) {
+    margin-bottom: 32px;
+    padding: 24px 18px;
+    box-shadow: 6px -6px 0 var(--verde-bosque), 10px -10px 0 rgba(5, 31, 32, .35);
+  }
+
+  #vista-bocado .site-footer { margin-top: 48px; padding-top: 42px; }
+  #vista-bocado .footer-grid { grid-template-columns: 1fr; gap: 34px; }
+  #vista-bocado .footer-brand img { width: 180px; height: auto; max-width: 100%; }
+  #vista-bocado .footer-column h3 { margin-bottom: 10px; }
+}
+
+#vista-bocado .nav-mode { padding: 11px 18px; border: 1px solid #cfe8d2; border-radius: 999px; background: #b5d5bc; color: #051f20; font-weight: 800; }
+#vista-bocado .nav-mode:hover { background: #d6ebd9; color: #051f20; text-decoration: none; }
+
+/* Tonos de la vista pública para cuentas de proveedor */
+#vista-bocado.vista-cuenta-proveedor { background-color: #477d6b; }
+#vista-bocado.vista-cuenta-proveedor .site-header-inner { background: #24584a; }
+
+/* Inicio de la cuenta de proveedor en la vista pública */
+#vista-bocado .provider-client-home { min-height: 75vh; padding: 150px 5% 60px; }
+#vista-bocado .provider-client-hero { max-width: 1200px; min-height: 430px; margin: auto; padding: clamp(32px, 6vw, 70px); display: flex; align-items: center; justify-content: space-between; gap: 35px; border-radius: 22px; background: #3c7866; color: #f8f8ef; }
+#vista-bocado .provider-client-hero h1 { margin: 0 0 18px; font-family: "Comic Sans MS", "Segoe Print", cursive; font-size: clamp(42px, 5vw, 72px); line-height: .95; }
+#vista-bocado .provider-client-hero h2 { margin: 0 0 10px; font-size: 24px; }
+#vista-bocado .provider-client-hero p { margin: 0 0 22px; font-size: 17px; }
+#vista-bocado .provider-client-hero img { width: min(35%, 260px); height: auto; object-fit: contain; }
+#vista-bocado .provider-client-return { padding: 13px 22px; border: 0; border-radius: 999px; background: #f8f8ef; color: #163832; font-weight: 800; }
+#vista-bocado .provider-client-return:hover { background: #cfe8d2; color: #163832; }
+@media (max-width: 700px) { #vista-bocado .provider-client-home { padding: 120px 5% 45px; } #vista-bocado .provider-client-hero { flex-direction: column; align-items: flex-start; } #vista-bocado .provider-client-hero img { width: 150px; align-self: center; } }
+#vista-bocado .provider-client-hero { background: #3c7866 url('../assets/bane 1.jpg') center / cover no-repeat; }
+
+/* Información de la portada para proveedores */
+#vista-bocado .provider-guide, #vista-bocado .provider-benefits, #vista-bocado .provider-community { max-width: 1200px; margin: 26px auto 0; padding: clamp(25px, 4vw, 44px); border-radius: 18px; }
+#vista-bocado .provider-guide { background: #285b4d; color: #f8f8ef; }
+#vista-bocado .provider-guide h2, #vista-bocado .provider-benefits h2, #vista-bocado .provider-community h2 { margin: 0 0 12px; font-family: "Comic Sans MS", "Segoe Print", cursive; font-size: clamp(24px, 2.5vw, 34px); line-height: 1.15; }
+#vista-bocado .provider-guide > p { margin: 0 0 22px; }
+#vista-bocado .provider-guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+#vista-bocado .provider-guide-grid article { padding: 20px; border-radius: 14px; background: #397261; }
+#vista-bocado .provider-guide-grid span { color: #d1ead7; font-weight: 800; }
+#vista-bocado .provider-guide-grid h3 { margin: 10px 0 8px; font-size: 17px; }
+#vista-bocado .provider-guide-grid p { margin: 0; line-height: 1.45; }
+#vista-bocado .provider-benefits { background: #f8f8ef; color: #163832; }
+#vista-bocado .provider-benefits h2 { margin-bottom: 22px; }
+#vista-bocado .provider-benefits-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+#vista-bocado .provider-benefits-grid article { padding: 22px 16px; border-radius: 14px; background: #fff; text-align: center; }
+#vista-bocado .provider-benefits-grid svg { width: 26px; height: 26px; color: #235347; }
+#vista-bocado .provider-benefits-grid h3 { margin: 10px 0 7px; font-size: 16px; }
+#vista-bocado .provider-benefits-grid p { margin: 0; line-height: 1.4; }
+#vista-bocado .provider-community { background: #123d32; color: #f8f8ef; }
+#vista-bocado .provider-community p { max-width: 760px; margin: 0; line-height: 1.6; }
+@media (max-width: 700px) { #vista-bocado .provider-guide-grid, #vista-bocado .provider-benefits-grid { grid-template-columns: 1fr; } }
+#vista-bocado .catalog-offline { position: relative; z-index: 19; margin: 130px auto 0; max-width: 1100px; padding: 12px 18px; border-radius: 10px; background: #f8f8ef; color: #163832; }
+
+/* Checkout académico */
+#vista-bocado .checkout-card { max-width: 720px; margin: 34px auto 24px; overflow: hidden; border: 1px solid #d6e2da; border-radius: 16px; background: #fff; color: #163832; }
+#vista-bocado .checkout-card > header { display: flex; flex-direction: column; gap: 2px; padding: 17px 22px; background: #1d5948; color: #fff; }
+#vista-bocado .checkout-card > header strong { font-size: 18px; }
+#vista-bocado .checkout-card > header span { font-size: 10px; letter-spacing: .05em; }
+#vista-bocado .checkout-body { padding: clamp(18px, 4vw, 28px); }
+#vista-bocado .checkout-body h2 { margin: 0 0 16px; font-family: inherit; font-size: 17px; }
+#vista-bocado .checkout-line, #vista-bocado .checkout-total { display: flex; justify-content: space-between; gap: 18px; padding: 9px 0; }
+#vista-bocado .checkout-line small { display: block; margin-top: 3px; color: #607970; }
+#vista-bocado .checkout-total { margin: 14px 0 24px; padding: 18px 0; border-top: 1px solid #dce5df; border-bottom: 1px solid #dce5df; }
+#vista-bocado .checkout-methods, #vista-bocado .checkout-card-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+#vista-bocado .checkout-methods button { min-height: 65px; padding: 12px; border: 1px solid #cbdad0; border-radius: 10px; background: #fff; color: #163832; font: inherit; cursor: pointer; }
+#vista-bocado .checkout-methods button.selected { border-color: #286e56; background: #e9f3eb; }
+#vista-bocado .checkout-fields { display: grid; gap: 12px; margin: 14px 0; padding: 16px; border-radius: 10px; background: #f3f6f3; }
+#vista-bocado .checkout-fields label { display: grid; gap: 6px; font-size: 14px; }
+#vista-bocado .checkout-fields input { width: 100%; min-width: 0; padding: 10px 12px; border: 1px solid #cbdad0; border-radius: 9px; background: #fff; font: inherit; }
+#vista-bocado .checkout-submit { width: 100%; padding: 13px 18px; border: 0; border-radius: 999px; background: #0b2b26; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+#vista-bocado .checkout-submit:disabled { opacity: .55; cursor: not-allowed; }
+#vista-bocado .checkout-notice { font-size: 13px; line-height: 1.5; }
+#vista-bocado .checkout-body .checkout-notice { margin: 14px 0 0; text-align: center; }
+@media (max-width: 480px) { #vista-bocado .checkout-card-fields { grid-template-columns: 1fr; } #vista-bocado .checkout-line, #vista-bocado .checkout-total { gap: 8px; } }
+/* Controles de cada platillo en el resumen del checkout */
+#vista-bocado .checkout-dish { padding: 8px 0 18px; border-bottom: 1px solid #e2ebe5; }
+#vista-bocado .checkout-dish .checkout-line { align-items: flex-start; }
+#vista-bocado .checkout-quantity, #vista-bocado .checkout-comment { display: grid; gap: 6px; margin-top: 10px; font-size: 14px; }
+#vista-bocado .checkout-quantity input { width: 90px; }
+#vista-bocado .checkout-quantity input, #vista-bocado .checkout-comment textarea { padding: 8px 10px; border: 1px solid #cbdad0; border-radius: 8px; font: inherit; }
+#vista-bocado .checkout-comment textarea { width: 100%; min-height: 70px; resize: vertical; }
+#vista-bocado .checkout-dish-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; }
+#vista-bocado .checkout-dish-actions p { margin: 0; font-size: 13px; }
+
+#vista-bocado .checkout-access-overlay { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 18px; background: rgba(3, 25, 21, .65); }
+#vista-bocado .checkout-access { width: min(100%, 520px); padding: 28px; border-radius: 18px; background: #fff; color: #163832; text-align: center; box-shadow: 0 12px 35px rgba(0, 0, 0, .2); }
+#vista-bocado .checkout-access-icon { display: grid; place-items: center; width: 52px; height: 52px; margin: 0 auto 18px; border-radius: 50%; background: #e6f1e8; color: #1d5948; font-size: 25px; }
+#vista-bocado .checkout-access h2 { margin: 0 0 12px; font-size: 22px; }
+#vista-bocado .checkout-access p { line-height: 1.5; }
+#vista-bocado .checkout-access-count { padding: 12px; border-radius: 9px; background: #f1f6f1; text-align: left; }
+#vista-bocado .checkout-access-secondary, #vista-bocado .checkout-access-exit { display: block; width: 100%; margin-top: 10px; padding: 12px; border-radius: 999px; font: inherit; cursor: pointer; }
+#vista-bocado .checkout-access-secondary { border: 1px solid #ccd8cf; background: #fff; color: #163832; }
+#vista-bocado .checkout-access-exit { border: 0; background: transparent; color: #275a49; }
+@media (max-width: 480px) { #vista-bocado .checkout-access { padding: 22px 18px; } }
+/* Ajustes para consultar menús en pantallas pequeñas */
+@media (max-width: 700px) {
+  #vista-bocado .menu-provider-list > .panel,
+  #vista-bocado .weekly-provider-list > .panel { grid-template-columns: minmax(0, 1fr); min-width: 0; }
+  #vista-bocado .meal-carousel-shell { min-width: 0; max-width: 100%; }
+  #vista-bocado .meal-carousel { width: 100%; max-width: 100%; }
+  #vista-bocado .meal-carousel .meal-card { flex-basis: min(245px, 100%); }
+  #vista-bocado .carousel-control-prev { left: 4px; }
+  #vista-bocado .carousel-control-next { right: 4px; }
+
+  /* La imagen vertical mantiene visible la ilustración en móvil */
+  #vista-bocado .provider-client-hero {
+    min-height: 570px;
+    justify-content: flex-start;
+    background: #163832 url('../assets/banner-proveedor-movil.jpg') center / cover no-repeat;
+  }
+  #vista-bocado .provider-client-hero > div { min-width: 0; width: 100%; }
+  #vista-bocado .provider-client-hero h2 { font-size: 21px; overflow-wrap: anywhere; }
+  #vista-bocado .provider-client-return { max-width: 100%; white-space: normal; }
+}
+/* Evita que los identificadores de pedidos desborden en móvil */
+#vista-bocado .orders-page .panel { min-width: 0; overflow-wrap: anywhere; }
+/* Ajustes del carrito, políticas y tarjetas en móvil */
+#vista-bocado .policies-help { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin: 24px 0; padding: clamp(24px, 4vw, 48px); border-radius: 18px; background: var(--verde-negro); color: var(--blanco-calido); box-shadow: 8px -8px 0 var(--verde-suave); }
+#vista-bocado .policies-help h2 { margin: 8px 0; font-family: "Comic Sans MS", "Segoe Print", cursive; font-size: clamp(30px, 4vw, 48px); }
+#vista-bocado .policies-help p { margin: 0; }
+#vista-bocado .policies-help .btn { flex-shrink: 0; background: var(--verde-suave); color: var(--verde-negro); }
+#vista-bocado .provider-profile-menu-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+#vista-bocado .provider-profile-menu-heading h3 { margin: 10px 0; }
+#vista-bocado .provider-profile-menu .provider-order-menu { border-radius: 999px; background: var(--verde-negro); color: var(--blanco-calido); }
+#vista-bocado .provider-profile-menu-item + .provider-profile-menu-item { margin-top: 32px; }
+#vista-bocado .provider-profile-menu-item .meal-list { margin-top: 24px; }
+#vista-bocado .default-dish-image { object-fit: contain !important; padding: 18px; background: #e7f0e8; }
+#vista-bocado .provider-card-image { position: relative; min-width: 0; overflow: hidden; background: #dcece0; }
+#vista-bocado .provider-card-image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#vista-bocado .provider-card-copy { min-width: 0; overflow-wrap: anywhere; }
+#vista-bocado .cart-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 1px solid #d8e1d8; margin-bottom: 20px; }
+#vista-bocado .cart-heading p { margin: 0; font-size: 12px; }
+#vista-bocado .cart-heading h1 { margin: 6px 0 16px; }
+#vista-bocado .cart-heading > span { padding: 7px 12px; border-radius: 999px; background: var(--verde-suave); font-size: 13px; }
+#vista-bocado .checkout-body .checkout-dish { display: grid; grid-template-columns: minmax(180px, 1.2fr) auto minmax(160px, 1fr) auto; align-items: start; gap: 16px; padding: 16px; margin-bottom: 12px; border: 1px solid #d8e1d8; border-radius: 14px; }
+#vista-bocado .checkout-dish-product { display: flex; align-items: flex-start; gap: 12px; min-width: 0; overflow-wrap: anywhere; }
+#vista-bocado .checkout-dish-product img { flex: 0 0 80px; width: 80px; height: 80px; object-fit: cover; border-radius: 10px; }
+#vista-bocado .checkout-dish-product .default-dish-image { padding: 8px; }
+#vista-bocado .checkout-dish-product h3, #vista-bocado .checkout-dish-product p { margin: 5px 0; }
+#vista-bocado .checkout-dish-product strong { font-size: 12px; }
+#vista-bocado .checkout-quantity { display: grid; gap: 6px; }
+#vista-bocado .checkout-quantity-buttons { display: flex; border: 1px solid #8eb69b; border-radius: 8px; overflow: hidden; }
+#vista-bocado .checkout-quantity-buttons button, #vista-bocado .checkout-quantity-buttons span { display: grid; place-items: center; min-width: 30px; min-height: 32px; padding: 4px; border: 0; background: transparent; color: var(--verde-negro); }
+#vista-bocado .checkout-quantity-buttons span { border-left: 1px solid #8eb69b; border-right: 1px solid #8eb69b; }
+#vista-bocado .checkout-comment-area { min-width: 0; }
+#vista-bocado .checkout-comment-area textarea { width: 100%; max-width: 100%; box-sizing: border-box; }
+#vista-bocado .checkout-comment-area .btn { margin-top: 8px; }
+#vista-bocado .checkout-subtotal { display: grid; gap: 5px; text-align: right; }
+#vista-bocado .checkout-subtotal .btn { padding: 4px; background: transparent; text-decoration: underline; }
+#vista-bocado .checkout-total { padding: 16px; border-radius: 12px; background: var(--verde-suave); }
+@media (max-width: 700px) {
+  #vista-bocado .policies-help { flex-direction: column; align-items: flex-start; }
+  #vista-bocado .provider-card-image { height: 230px; min-height: 230px; }
+  #vista-bocado .provider-profile-menu-heading { align-items: flex-start; }
+  #vista-bocado .checkout-body .checkout-dish { grid-template-columns: minmax(0, 1fr) auto; }
+  #vista-bocado .checkout-dish-product { grid-column: 1 / -1; }
+  #vista-bocado .checkout-comment-area { grid-column: 1 / -1; grid-row: 3; }
+  #vista-bocado .checkout-subtotal { grid-column: 2; grid-row: 2; }
+  #vista-bocado .checkout-quantity { grid-column: 1; grid-row: 2; }
+  #vista-bocado .cart-page .btn { white-space: normal; }
+  #vista-bocado .provider-profile-menu, #vista-bocado .provider-card, #vista-bocado .cart-panel { overflow-wrap: anywhere; }
+}
+#vista-bocado .providers-showcase { grid-auto-rows: 1fr; }
+
+/* Tamaño uniforme para el logotipo de los perfiles públicos. */
+#vista-bocado .provider-profile-layout { align-items: center; }
+#vista-bocado .provider-profile-copy { min-width: 0; overflow-wrap: anywhere; }
+#vista-bocado .provider-profile-image { position: relative; width: min(100% - 48px, 520px); max-width: 520px; aspect-ratio: 1; min-height: 0; justify-self: center; overflow: hidden; border-radius: 16px; background: #dcece0; display: grid; place-items: center; color: #163832; }
+#vista-bocado .provider-profile-image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+@media (max-width: 700px) {
+  #vista-bocado .provider-profile-image { width: min(100% - 48px, 320px); min-height: 0; margin: 24px auto 0; }
+}

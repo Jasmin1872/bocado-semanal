@@ -1,0 +1,374 @@
+{
+  "providers": [
+    {
+      "id": "casa-oliva",
+      "name": "Casa Oliva",
+      "initials": "CO",
+      "category": "Cocina casera",
+      "owner": "Mariana Torres",
+      "intro": "Sabores caseros que hacen más sencilla tu rutina.",
+      "bio": "En Casa Oliva nos gustan las recetas que recuerdan a casa: guarniciones generosas, verduras de temporada y preparaciones sencillas para disfrutar durante la semana.",
+      "specialties": [
+        "Recetas caseras",
+        "Guarniciones de temporada",
+        "Porciones individuales"
+      ],
+      "color": "#F3E4CB",
+      "accent": "#7B774B",
+      "banner": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1100&q=84",
+      "weeklyNote": "Cinco platillos preparados para tu semana."
+    },
+    {
+      "id": "raiz-cocina",
+      "name": "Raíz Cocina",
+      "initials": "RC",
+      "category": "Cocina balanceada",
+      "owner": "Daniela Ríos",
+      "intro": "Platos coloridos con granos, vegetales y proteínas.",
+      "bio": "Raíz Cocina propone combinaciones de ingredientes frescos y recetas prácticas. Su menú semanal incluye bowls, verduras y opciones para variar tus comidas.",
+      "specialties": [
+        "Bowls",
+        "Vegetales",
+        "Opciones con proteína"
+      ],
+      "color": "#DFEBDD",
+      "accent": "#4F7458",
+      "banner": "https://images.unsplash.com/photo-1546069901-ba959197a6c8?auto=format&fit=crop&w=1100&q=84",
+      "weeklyNote": "Cinco platillos preparados para tu semana."
+    },
+    {
+      "id": "fogon-barrio",
+      "name": "Fogón de Barrio",
+      "initials": "FB",
+      "category": "Cocina mexicana",
+      "owner": "Sofía Ramírez",
+      "intro": "Comida mexicana para llevar el sazón de siempre a tu semana.",
+      "bio": "Fogón de Barrio reúne preparaciones inspiradas en la cocina mexicana cotidiana, con salsas, verduras y guisos ideales para porciones individuales.",
+      "specialties": [
+        "Guisos mexicanos",
+        "Salsas tradicionales",
+        "Opciones de temporada"
+      ],
+      "color": "#F5DBCB",
+      "accent": "#A15A3B",
+      "banner": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1100&q=84",
+      "weeklyNote": "Cinco platillos preparados para tu semana."
+    }
+  ],
+  "meals": [
+    {
+      "id": "pollo-limon",
+      "providerId": "casa-oliva",
+      "title": "Pollo al limón con arroz",
+      "price": 135,
+      "portion": "1 porción individual",
+      "tag": "De la semana",
+      "description": "Pechuga de pollo al limón acompañada de arroz integral, brócoli y zanahoria.",
+      "ingredients": [
+        "Pollo",
+        "Limón",
+        "Arroz integral",
+        "Brócoli",
+        "Zanahoria"
+      ],
+      "available": 14,
+      "images": [
+        "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1100&q=84",
+        "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1100&q=84"
+      ]
+    },
+    {
+      "id": "pasta-hongos",
+      "providerId": "casa-oliva",
+      "title": "Pasta cremosa con hongos",
+      "price": 139,
+      "portion": "1 porción individual",
+      "tag": "Favorito",
+      "description": "Pasta con champiñones, ajo, perejil y una salsa cremosa de sabor suave.",
+      "ingredients": [
+        "Pasta",
+        "Champiñones",
+        "Crema",
+        "Ajo",
+        "Perejil"
+      ],
+      "available": 8,
+      "images": [
+        "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=1100&q=84",
+        "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1100&q=84"
+      ]
+    },
+    {
+      "id": "ensalada-mediterranea",
+      "providerId": "casa-oliva",
+      "title": "Ensalada mediterránea",
+      "price": 125,
+      "portion": "1 porción individual",
+      "tag": "Fresco",
+      "description": "Hojas frescas con garbanzos, pepino, tomate y un toque de aceite de oliva.",
+      "ingredients": [
+        "Lechuga",
+        "Garbanzos",
+        "Pepino",
+        "Tomate",
+        "Aceite de oliva"
+      ],
+      "available": 12,
+      "images": [
+        "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1100&q=84",
+        "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=1100&q=84"
+      ]
+    },
+    {
+      "id": "albondigas-jitomate",
+      "providerId": "casa-oliva",
+      "title": "Albóndigas en salsa de jitomate",
+      "price": 145,
+      "portion": "1 porción individual",
+      "tag": "Casero",
+      "description": "Albóndigas caseras bañadas en salsa de jitomate y acompañadas de arroz.",
+      "ingredients": [
+        "Carne molida",
+        "Jitomate",
+        "Arroz",
+        "Cebolla",
+        "Especias"
+      ],
+      "available": 9,
+      "images": [
+        "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1100&q=84",
+        "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1100&q=84"
+      ]
+    },
+    {
+      "id": "lasana-verduras",
+      "providerId": "casa-oliva",
+      "title": "Lasaña de verduras",
+      "price": 149,
+      "portion": "1 porción individual",
+      "tag": "Vegetariano",
+      "description": "Lasaña horneada con calabacita, espinaca, tomate y queso.",
+      "ingredients": [
+        "Pasta para lasaña",
+        "Calabacita",
+        "Espinaca",
+        "Tomate",
+        "Queso"
+      ],
+      "available": 9,
+      "images": [
+        "https://images.unsplash.com/photo-1574894709920-11b28e7367e3?auto=format&fit=crop&w=1100&q=84",
+        "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1100&q=84"
+      ]
+    },
+    {
+      "id": "bowl-quinoa",
+      "providerId": "raiz-cocina",
+      "title": "Bowl de quinoa y vegetales",
+      "price": 129,
+      "portion": "1 porción individual",
+      "tag": "Vegetal",
+      "description": "Quinoa con verduras asadas, hojas verdes y aderezo ligero de la casa.",
+      "ingredients": [
+        "Quinoa",
+        "Calabaza",
+        "Zanahoria",
+        "Espinaca",
+        "Aderezo"
+      ],
+      "available": 10,
+      "images": [
+        "https://images.unsplash.com/photo-1546069901-ba959197a6c8?auto=format&fit=crop&w=1100&q=84",
+        "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1100&q=84"
+      ]
+    },
+    {
+      "id": "salmon-verduras",
+      "providerId": "raiz-cocina",
+      "title": "Salmón al horno con verduras",
+      "price": 169,
+      "portion": "1 porción individual",
+      "tag": "Especial",
+      "description": "Filete de salmón horneado con limón y una guarnición de verduras.",
+      "ingredients": [
+        "Salmón",
+        "Limón",
+        "Calabacita",
+        "Zanahoria",
+        "Hierbas"
+      ],
+      "available": 5,
+      "images": [
+        "https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=1100&q=84",
+        "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1100&q=84"
+      ]
+    },
+    {
+      "id": "bowl-pollo",
+      "providerId": "raiz-cocina",
+      "title": "Bowl de pollo con aguacate",
+      "price": 145,
+      "portion": "1 porción individual",
+      "tag": "Balanceado",
+      "description": "Pollo a la plancha con arroz, aguacate y verduras frescas.",
+      "ingredients": [
+        "Pollo",
+        "Arroz",
+        "Aguacate",
+        "Tomate",
+        "Lechuga"
+      ],
+      "available": 11,
+      "images": [
+        "https://images.unsplash.com/photo-1546069901-ba959197a6c8?auto=format&fit=crop&w=1100&q=84",
+        "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1100&q=84"
+      ]
+    },
+    {
+      "id": "lentejas-camote",
+      "providerId": "raiz-cocina",
+      "title": "Ensalada de lentejas y camote",
+      "price": 129,
+      "portion": "1 porción individual",
+      "tag": "De temporada",
+      "description": "Lentejas cocidas con camote asado, hojas verdes y una vinagreta ligera.",
+      "ingredients": [
+        "Lentejas",
+        "Camote",
+        "Espinaca",
+        "Limón",
+        "Aceite de oliva"
+      ],
+      "available": 13,
+      "images": [
+        "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1100&q=84",
+        "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=1100&q=84"
+      ]
+    },
+    {
+      "id": "curry-garbanzos",
+      "providerId": "raiz-cocina",
+      "title": "Curry de garbanzos y arroz",
+      "price": 139,
+      "portion": "1 porción individual",
+      "tag": "Vegetal",
+      "description": "Garbanzos en curry suave con verduras y arroz al vapor.",
+      "ingredients": [
+        "Garbanzos",
+        "Curry",
+        "Arroz",
+        "Zanahoria",
+        "Leche de coco"
+      ],
+      "available": 8,
+      "images": [
+        "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1100&q=84",
+        "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1100&q=84"
+      ]
+    },
+    {
+      "id": "tinga-arroz",
+      "providerId": "fogon-barrio",
+      "title": "Tinga de pollo con arroz",
+      "price": 129,
+      "portion": "1 porción individual",
+      "tag": "Mexicano",
+      "description": "Pollo deshebrado en salsa de jitomate y chipotle, acompañado de arroz.",
+      "ingredients": [
+        "Pollo",
+        "Jitomate",
+        "Chipotle",
+        "Cebolla",
+        "Arroz"
+      ],
+      "available": 12,
+      "images": [
+        "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1100&q=84",
+        "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1100&q=84"
+      ]
+    },
+    {
+      "id": "fajitas-nopales",
+      "providerId": "fogon-barrio",
+      "title": "Fajitas de res con nopales",
+      "price": 158,
+      "portion": "1 porción individual",
+      "tag": "Sazón del día",
+      "description": "Tiras de res salteadas con pimientos y nopales, servidas con arroz.",
+      "ingredients": [
+        "Res",
+        "Nopales",
+        "Pimiento",
+        "Cebolla",
+        "Arroz"
+      ],
+      "available": 7,
+      "images": [
+        "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1100&q=84",
+        "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1100&q=84"
+      ]
+    },
+    {
+      "id": "enchiladas-verdes",
+      "providerId": "fogon-barrio",
+      "title": "Enchiladas verdes de pollo",
+      "price": 140,
+      "portion": "1 porción individual",
+      "tag": "Tradicional",
+      "description": "Tortillas suaves rellenas de pollo, bañadas en salsa verde con crema ligera.",
+      "ingredients": [
+        "Pollo",
+        "Tortilla de maíz",
+        "Tomatillo",
+        "Crema",
+        "Cilantro"
+      ],
+      "available": 9,
+      "images": [
+        "https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?auto=format&fit=crop&w=1100&q=84",
+        "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1100&q=84"
+      ]
+    },
+    {
+      "id": "calabacitas-elote",
+      "providerId": "fogon-barrio",
+      "title": "Calabacitas con elote y arroz",
+      "price": 119,
+      "portion": "1 porción individual",
+      "tag": "Vegetal",
+      "description": "Calabacitas salteadas con elote, jitomate y un acompañamiento de arroz.",
+      "ingredients": [
+        "Calabacita",
+        "Elote",
+        "Jitomate",
+        "Arroz",
+        "Cebolla"
+      ],
+      "available": 14,
+      "images": [
+        "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=1100&q=84",
+        "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1100&q=84"
+      ]
+    },
+    {
+      "id": "chiles-rellenos",
+      "providerId": "fogon-barrio",
+      "title": "Chiles rellenos de queso",
+      "price": 155,
+      "portion": "1 porción individual",
+      "tag": "Mexicano",
+      "description": "Chiles rellenos de queso en caldillo de jitomate con arroz.",
+      "ingredients": [
+        "Chiles poblanos",
+        "Queso",
+        "Jitomate",
+        "Arroz"
+      ],
+      "available": 7,
+      "images": [
+        "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1100&q=84",
+        "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1100&q=84"
+      ]
+    }
+  ]
+}

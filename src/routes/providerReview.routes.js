@@ -1,0 +1,11 @@
+import { Router } from "express";
+import { auth } from "../middleware/auth.js";
+import { admin, listApplications, application, applicationDocument, decide, sendProviderMessage } from "../controllers/providerReview.controller.js";
+const router = Router();
+router.use(auth, admin);
+router.get("/providers", listApplications);
+router.get("/providers/:id", application);
+router.get("/providers/:id/documents/:type", applicationDocument);
+router.post("/providers/:id/messages", sendProviderMessage);
+router.patch("/providers/:id/:decision", decide);
+export default router;

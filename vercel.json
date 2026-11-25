@@ -1,0 +1,15 @@
+{
+  "framework": null,
+  "buildCommand": "npm --prefix \"Bocado Semanal-front\" ci --include=dev && npm --prefix \"Bocado Semanal-front\" run build",
+  "outputDirectory": "Bocado Semanal-front/dist",
+  "rewrites": [
+    {
+      "source": "/api/:route*",
+      "destination": "/api/index?__bocado_route=:route*"
+    },
+    {
+      "source": "/:path*",
+      "destination": "/index.html"
+    }
+  ]
+}
