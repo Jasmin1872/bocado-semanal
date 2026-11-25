@@ -760,3 +760,54 @@ body { margin: 0; background: #0b0d10; color: #e7eaee; }
     margin: 0;
   }
 }
+
+/* Contraste del registro de clientes y proveedores */
+
+/* Textos sobre fondo verde oscuro */
+.auth-wrap .register-progress h3,
+.auth-wrap .register-progress > .muted {
+  color: #F8F8EF;
+}
+
+/* Encabezado del registro */
+.auth-wrap .brand h2 {
+  color: #F8F8EF;
+  font-family: "Comic Neue", cursive;
+  font-weight: 700;
+}
+
+/* Texto dentro de formularios claros */
+.auth-wrap .form,
+.auth-wrap .form label,
+.auth-wrap .form .muted {
+  color: #163832;
+}
+
+/* Botones principales */
+.auth-wrap .form .btn.primary {
+  background-color: #235347;
+  color: #FFFFFF;
+}
+
+/* Botones y enlaces secundarios dentro del formulario */
+.auth-wrap .form .ghost,
+.auth-wrap .form .link,
+.auth-wrap .form .change-role {
+  color: #163832;
+}
+
+/* Tipografía consistente en registro móvil */
+@media (max-width: 700px) {
+  .auth-wrap .brand h2,
+  .auth-wrap .register-progress h3 {
+    font-family: "Comic Neue", cursive;
+    font-weight: 700;
+  }
+
+  .auth-wrap button,
+  .auth-wrap input,
+  .auth-wrap textarea,
+  .auth-wrap select {
+    font-family: inherit;
+  }
+}
