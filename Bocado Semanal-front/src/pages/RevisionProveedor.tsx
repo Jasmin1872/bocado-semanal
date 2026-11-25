@@ -45,10 +45,53 @@ export default function RevisionProveedor({ children }: { children: ReactNode })
     <img src={icon} alt="" /><div><h1>{status === "aprobado" ? "Tu cuenta fue validada" : status === "rechazado" ? "Tu solicitud necesita correcciones" : "Estamos validando tu cuenta"}</h1>
     {error && <p className="provider-error" role="alert">{error} <button className="btn" onClick={() => void load()}>Reintentar</button></p>}
     {!status && !error && <p>Comprobando el estado de tu cuenta...</p>}
-    {status === "aprobado" && <><p>Ya puedes acceder a tu espacio de proveedor.</p><button className="btn provider-button" onClick={async () => { try { await api.put("/provider/review-status/read"); setNotice(false); } catch { setError("No fue posible actualizar el aviso."); } }}>Continuar</button></>}
+
+{status === "aprobado" && (
+  <>
+    <p>Ya puedes acceder a tu espacio de proveedor.</p>
+
+    <div className="review-actions">
+      <button
+        type="button"
+        className="btn provider-button"
+        onClick={async () => {
+          try {
+            await api.put("/provider/review-status/read");
+            setNotice(false);
+          } catch {
+            setError("No fue posible actualizar el aviso.");
+          }
+        }}
+      >
+        Continuar
+      </button>
+
+      <button
+        type="button"
+        className="btn review-back"
+        onClick={() => nav("/vista-principal")}
+      >
+        Volver al inicio
+      </button>
+    </div>
+  </>
+)}
+
     {status === "pendiente" && <><p>Una vez aprobada tu solicitud, aquí podrás organizar los platillos de cada semana.</p><div className="review-status"><strong>Perfil en revisión</strong><p>Tu solicitud está siendo revisada. Te avisaremos cuando haya una resolución. Puedes volver al inicio mientras tanto.</p></div></>}
     {status === "rechazado" && <><p>Revisamos tu registro y necesitamos que corrijas lo siguiente:</p><div className="review-status">{reason}</div>{!editing && <button className="btn provider-button" onClick={() => void edit()}>Corregir información y reenviar</button>}</>}
     {adminMessages.length > 0 && <section><h2>Mensajes de administración</h2>{adminMessages.map(item => <div className="review-status" key={item._id}><p>{item.message}</p><button className="btn" type="button" onClick={() => void readMessage(item._id)}>Marcar como leído</button></div>)}</section>}
     {editing && <form className="provider-form" onSubmit={submit}>{Object.entries(labels).map(([key,label]) => <label key={key}>{label}<input value={form[key] || ""} onChange={e => setForm({ ...form, [key]: e.target.value })} required={key !== "numeroInterior"} /></label>)}{Object.entries({ identificacion: "Identificación oficial", constanciaFiscal: "Constancia de situación fiscal", comprobanteDomicilio: "Comprobante de domicilio" }).map(([key,label]) => <label key={key}>{label} (opcional si no necesitas reemplazarlo)<input type="file" accept=".pdf,.jpg,.jpeg,.png" onChange={e => { const file = e.target.files?.[0]; if (file) setFiles({ ...files, [key]: file }); }} /></label>)}<button className="btn provider-button" disabled={saving}>{saving ? "Enviando..." : "Reenviar solicitud"}</button></form>}
-    <button className="btn" onClick={() => nav("/vista-principal")}>Volver al inicio</button></div></section></main></div>;
+        {status !== "aprobado" && (
+      <button
+        type="button"
+        className="btn"
+        onClick={() => nav("/vista-principal")}
+      >
+        Volver al inicio
+      </button>
+    )}
+  </div>
+</section>
+</main>
+</div>;
 }
